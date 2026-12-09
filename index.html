@@ -484,7 +484,7 @@
 
   function formatSize(bytes) {
     if (!bytes || !isFinite(bytes)) return '';
-    return (bytes / 1048576).toFixed(1) + ' MB';
+    return '\u2066' + (bytes / 1048576).toFixed(1) + ' MB\u2069';
   }
   fetch('https://api.github.com/repos/jcool-j/PocketIL/releases?per_page=20', {
     headers: { 'Accept': 'application/vnd.github+json' }
