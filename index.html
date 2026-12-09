@@ -132,7 +132,22 @@
     .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
     .table-scroll table{min-width:560px}
   }
+
+  /* apk chooser */
+  .apk-modal{position:fixed;inset:0;background:rgba(11,18,32,.6);display:none;align-items:center;justify-content:center;padding:16px;z-index:100}
+  .apk-modal.open{display:flex}
+  .apk-box{background:#fff;color:var(--ink);border-radius:var(--radius);max-width:520px;width:100%;max-height:92vh;overflow:auto;padding:22px;text-align:right;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+  .apk-box h3{font-size:1.25rem;margin-bottom:4px}
+  .apk-box p.lead{color:var(--muted);font-size:.95rem;margin-bottom:14px}
+  .apk-opt{display:block;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;color:var(--ink);text-decoration:none}
+  .apk-opt:hover{border-color:var(--blue);text-decoration:none;background:#f3f8ff}
+  .apk-opt b{font-size:1.05rem}
+  .apk-opt .sz{float:left;color:var(--muted);font-size:.85rem;direction:ltr}
+  .apk-opt .rec{display:inline-block;background:var(--green);color:#fff;font-size:.72rem;border-radius:999px;padding:0 8px;margin-inline-start:6px}
+  .apk-opt span.d{display:block;color:var(--muted);font-size:.9rem;margin-top:2px}
+  .apk-close{background:none;border:0;color:var(--muted);font:inherit;cursor:pointer;margin-top:4px}
 </style>
+
 </head>
 <body>
 
@@ -158,7 +173,7 @@
     <div class="ver" id="version-line"></div>
     <div class="beta-note">🚧 PocketIL בגרסת בטא (נסיונית): ייתכנו תקלות ושינויים, ונשמח לכל דיווח או הצעה.</div>
     <div class="btns">
-      <a class="btn btn-primary" href="/download-app">
+      <a class="btn btn-primary" id="app-btn" href="/download-app">
         ⬇️ הורדת האפליקציה <small>(APK · הגרסה האחרונה)</small>
       </a>
       <a class="btn btn-ghost" id="data-btn" href="/download-data">
@@ -261,10 +276,41 @@
   </div>
 </footer>
 
+
+<div class="apk-modal" id="apk-modal" role="dialog" aria-modal="true" aria-labelledby="apk-title">
+  <div class="apk-box">
+    <h3 id="apk-title">איזו גרסה להוריד?</h3>
+    <p class="lead">לא בטוחים? רוב המכשירים החדשים הם 64 סיביות. אם משהו לא מתאים, אפשר להוריד את הגרסה האוניברסלית.</p>
+    <a class="apk-opt" href="/download-app?abi=arm64" data-abi="arm64-v8a"><b>arm64 (64 סיביות)</b><span class="rec">מומלץ</span><span class="sz"></span><span class="d">מתאימה לרוב המכשירים החדשים (בערך מ-2017 ואילך). קובץ קטן יחסית.</span></a>
+    <a class="apk-opt" href="/download-app?abi=arm32" data-abi="armeabi-v7a"><b>32 סיביות (armeabi-v7a)</b><span class="sz"></span><span class="d">למכשירים ישנים עם מעבד 32 סיביות. הקובץ הקטן ביותר.</span></a>
+    <a class="apk-opt" href="/download-app?abi=universal" data-abi="universal"><b>אוניברסלית (universal)</b><span class="sz"></span><span class="d">מתאימה לכולם, אבל קובץ ההתקנה גדול יותר.</span></a>
+    <button type="button" class="apk-close" id="apk-close">סגירה</button>
+  </div>
+</div>
+
 <script>
 (function(){
   var dataBtn = document.getElementById('data-btn');
   var verLine = document.getElementById('version-line');
+  var modal = document.getElementById('apk-modal');
+  document.getElementById('app-btn').addEventListener('click', function(e){
+    e.preventDefault(); modal.classList.add('open');
+  });
+  document.getElementById('apk-close').addEventListener('click', function(){ modal.classList.remove('open'); });
+  modal.addEventListener('click', function(e){ if(e.target === modal) modal.classList.remove('open'); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') modal.classList.remove('open'); });
+  function fillSizes(app){
+    var map = {'arm64-v8a':'app-arm64-v8a-release.apk','armeabi-v7a':'app-armeabi-v7a-release.apk','universal':'app-universal-release.apk'};
+    (app.assets || []).forEach(function(a){
+      Object.keys(map).forEach(function(k){
+        if(a.name === map[k]){
+          var el = modal.querySelector('[data-abi="'+k+'"] .sz');
+          if(el) el.textContent = (a.size/1048576).toFixed(0) + ' MB';
+        }
+      });
+    });
+  }
+
   fetch('https://api.github.com/repos/jcool-j/PocketIL/releases')
     .then(function(r){ return r.json(); })
     .then(function(rels){
@@ -276,6 +322,7 @@
       });
       var parts = [];
       if(app){
+        fillSizes(app);
         var m = /versionName=([0-9.]+)/.exec(app.body || '');
         var name = m ? m[1] : ((app.name || '').trim() || 'גרסה אחרונה');
         parts.push('גרסת אפליקציה: ' + name);
