@@ -272,7 +272,8 @@
       });
       var parts = [];
       if(app){
-        var name = (app.name || '').trim() || 'גרסה אחרונה';
+        var m = /versionName=([0-9.]+)/.exec(app.body || '');
+        var name = m ? m[1] : ((app.name || '').trim() || 'גרסה אחרונה');
         parts.push('גרסת אפליקציה: ' + name);
       }
       if(data){
