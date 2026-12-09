@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PocketIL | מפות אופליין ומדריך עסקים של ישראל</title>
-<meta name="description" content="PocketIL: מפות אופליין, חיפוש עסקים וניווט בישראל, הכל בלי חיבור לאינטרנט. אפליקציית אנדרויד חינמית בקוד פתוח.">
+<meta name="description" content="PocketIL: מפות אופליין, חיפוש עסקים וניווט בישראל, הכל בלי חיבור לאינטרנט. אפליקציית אנדרואיד חינמית בקוד פתוח.">
 <meta property="og:title" content="PocketIL | כל ישראל בכיס, בלי אינטרנט">
-<meta property="og:description" content="מפות אופליין, מדריך עסקים וניווט בעברית. אפליקציית אנדרויד חינמית בקוד פתוח.">
+<meta property="og:description" content="מפות אופליין, מדריך עסקים וניווט בעברית. אפליקציית אנדרואיד חינמית בקוד פתוח.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://pocketil.pages.dev/">
 <meta property="og:image" content="https://raw.githubusercontent.com/jcool-j/PocketIL/main/app/src/main/res/drawable-nodpi/ic_launcher_foreground.png">
@@ -152,15 +152,15 @@
   <div class="wrap">
     <div class="pill">קוד פתוח · חינם לחלוטין · בלי מעקב</div>
     <h1>כל ישראל בכיס שלך.<br><span class="hl">100% בלי אינטרנט.</span></h1>
-    <p class="sub">PocketIL היא אפליקציית אנדרויד חינמית בקוד פתוח: מפה מלאה של ישראל, חיפוש מיידי של עסקים, וניווט צעד אחר צעד בעברית. הכל עובד אופליין, בלי חיבור לרשת בכלל.</p>
+    <p class="sub">PocketIL היא אפליקציית אנדרואיד חינמית בקוד פתוח: מפה מלאה של ישראל, חיפוש מיידי של עסקים, וניווט צעד אחר צעד בעברית. הכל עובד אופליין, בלי חיבור לרשת בכלל.</p>
     <div class="ver" id="version-line"></div>
     <div class="beta-note">🚧 PocketIL בגרסת בטא (נסיונית): ייתכנו תקלות ושינויים, ונשמח לכל דיווח או הצעה.</div>
     <div class="btns">
-      <a class="btn btn-primary" href="https://github.com/jcool-j/PocketIL/releases/download/app-latest/app-universal-release.apk">
-        ⬇️ הורדת האפליקציה <small>(APK · כ-55MB)</small>
+      <a class="btn btn-primary" href="/download-app">
+        ⬇️ הורדת האפליקציה <small>(APK · הגרסה האחרונה)</small>
       </a>
-      <a class="btn btn-ghost" id="data-btn" href="https://github.com/jcool-j/PocketIL/releases/download/data-2026-12/israel_data_pack.zip">
-        📦 הורדת חבילת הנתונים <small>(ZIP · כ-204MB)</small>
+      <a class="btn btn-ghost" id="data-btn" href="/download-data">
+        📦 הורדת חבילת הנתונים <small>(ZIP · העדכנית ביותר)</small>
       </a>
     </div>
     <div class="gh-link">
@@ -198,7 +198,7 @@
     <p class="lead">שלוש דקות, וכל ישראל אצלך במכשיר.</p>
     <ol class="steps">
       <li><h3>מורידים את האפליקציה</h3><p>לוחצים על כפתור ההורדה למעלה ומקבלים את קובץ ה-APK העדכני ביותר.</p></li>
-      <li><h3>מתקינים</h3><p>פותחים את הקובץ במכשיר. אנדרויד עשוי לבקש אישור להתקנה ממקור חיצוני.</p></li>
+      <li><h3>מתקינים</h3><p>פותחים את הקובץ במכשיר. אנדרואיד עשוי לבקש אישור להתקנה ממקור חיצוני.</p></li>
       <li><h3>מורידים את חבילת הנתונים</h3><p>בהפעלה הראשונה האפליקציה תציע להוריד את הנתונים (כ-204MB, מומלץ ב-Wi-Fi).</p></li>
       <li><h3>זהו, הכל אופליין</h3><p>המפה, החיפוש והניווט עובדים לחלוטין בלי אינטרנט.</p></li>
     </ol>
@@ -280,7 +280,6 @@
         var zip = null;
         (data.assets || []).forEach(function(a){ if(/data_pack.*\.zip$/.test(a.name)) zip = a; });
         if(zip){
-          dataBtn.href = zip.browser_download_url;
           parts.push('חבילת נתונים: ' + data.tag_name.replace('data-','') + ' (' + Math.round(zip.size/1048576) + 'MB)');
         }
       }
