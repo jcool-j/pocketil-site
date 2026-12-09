@@ -129,6 +129,8 @@
     nav{display:none}
     th,td{padding:11px 10px;font-size:.85rem}
     .star{padding:40px 22px}
+    .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+    .table-scroll table{min-width:560px}
   }
 </style>
 </head>
@@ -207,12 +209,14 @@
   <section id="data">
     <h2>חבילת הנתונים</h2>
     <p class="lead">כל ישראל בקובץ zip אחד (כ-204MB) שהאפליקציה מורידה ומאמתת בעצמה. אפשר גם להוריד ידנית מגיטהאב.</p>
+    <div class="table-scroll">
     <table>
       <tr><th>קובץ</th><th>פורמט</th><th>גודל</th><th>תפקיד</th></tr>
       <tr><td><code>israel_map.pmtiles</code></td><td class="mut">PMTiles (וקטור)</td><td class="mut">כ-95MB</td><td class="mut">ציור המפה: כבישים, בניינים, שמות רחובות, פארקים</td></tr>
       <tr><td><code>israel_directory.db</code></td><td class="mut">SQLite (FTS5)</td><td class="mut">כ-89MB</td><td class="mut">עסקים, כתובות וטלפונים: חיפוש טקסט מיידי וחיפוש לפי קרבה</td></tr>
       <tr><td><code>israel_routing.zip</code></td><td class="mut">גרף GraphHopper 9.1</td><td class="mut">כ-77MB</td><td class="mut">ניווט אופליין צעד אחר צעד עם הוראות בעברית</td></tr>
     </table>
+    </div>
     <p class="table-note">חבילת ה-zip מכילה את שלושת הקבצים ביחד, בדחיסה.</p>
   </section>
 
