@@ -3,76 +3,132 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PocketIL — מפות אופליין ואינדקס עסקים של ישראל</title>
-<meta name="description" content="PocketIL: מפות אופליין, חיפוש עסקים וניווט בישראל — 100% בלי חיבור לאינטרנט. אפליקציית אנדרויד בקוד פתוח.">
-<meta property="og:title" content="PocketIL — כל ישראל בכיס, בלי אינטרנט">
-<meta property="og:description" content="מפות אופליין, אינדקס עסקים וניווט בעברית. אפליקציית אנדרויד חינמית בקוד פתוח.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗺️</text></svg>">
+<title>PocketIL | מפות אופליין ומדריך עסקים של ישראל</title>
+<meta name="description" content="PocketIL: מפות אופליין, חיפוש עסקים וניווט בישראל, הכל בלי חיבור לאינטרנט. אפליקציית אנדרויד חינמית בקוד פתוח.">
+<meta property="og:title" content="PocketIL | כל ישראל בכיס, בלי אינטרנט">
+<meta property="og:description" content="מפות אופליין, מדריך עסקים וניווט בעברית. אפליקציית אנדרויד חינמית בקוד פתוח.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pocketil.pages.dev/">
+<meta property="og:image" content="https://pocketil.pages.dev/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
   :root{
-    --blue:#1a73e8; --blue-dark:#1765cc; --ink:#202124; --muted:#5f6368;
-    --bg:#f8f9fa; --card:#ffffff; --line:#e0e3e7; --green:#188038;
+    --blue:#3b82f6; --blue-bright:#60a5fa; --cyan:#22d3ee;
+    --navy:#0b1220; --navy2:#101c3a;
+    --ink:#16181d; --muted:#5c6472; --bg:#f6f7f9; --card:#ffffff; --line:#e4e7ec;
+    --green:#16a34a; --amber-bg:#fff8e6; --amber-line:#f0d489; --amber-ink:#7a5b00;
+    --radius:16px;
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{font-family:"Segoe UI",Roboto,Arial,"Noto Sans Hebrew",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+  body{font-family:"Heebo","Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
   a{color:var(--blue);text-decoration:none}
   a:hover{text-decoration:underline}
-  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+  .wrap{max-width:1020px;margin:0 auto;padding:0 22px}
 
-  header{position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
-  header .wrap{display:flex;align-items:center;gap:20px;height:58px}
-  .logo{font-size:1.25rem;font-weight:700;color:var(--ink)}
-  .logo span{color:var(--blue)}
-  nav{margin-inline-start:auto;display:flex;gap:18px;font-size:.95rem}
+  /* header */
+  header{position:sticky;top:0;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:10}
+  header .wrap{display:flex;align-items:center;gap:24px;height:60px}
+  .logo{display:flex;align-items:center;font-size:1.3rem;font-weight:800;color:var(--ink);letter-spacing:.2px;direction:ltr}
+  .logo img{height:34px;width:auto;margin-right:1px}
+  .logo .il{color:var(--blue)}
+  nav{margin-inline-start:auto;display:flex;gap:20px;font-size:.95rem;font-weight:500}
   nav a{color:var(--muted)}
   nav a:hover{color:var(--blue);text-decoration:none}
 
-  .hero{text-align:center;padding:72px 0 56px}
-  .hero h1{font-size:2.6rem;line-height:1.25;margin-bottom:14px}
-  .hero h1 .hl{color:var(--blue)}
-  .hero p.sub{font-size:1.2rem;color:var(--muted);max-width:640px;margin:0 auto 10px}
-  .hero .ver{font-size:.85rem;color:var(--muted);min-height:1.4em;margin-bottom:26px}
+  /* hero */
+  .hero{background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 55%,#14327e 100%);color:#fff;text-align:center;padding:84px 0 96px;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;
+    background-image:radial-gradient(rgba(96,165,250,.16) 1.5px,transparent 1.5px);
+    background-size:34px 34px;mask-image:linear-gradient(to bottom,black,transparent 88%)}
+  .hero .wrap{position:relative}
+  .pill{display:inline-block;background:rgba(96,165,250,.14);border:1px solid rgba(96,165,250,.35);color:var(--blue-bright);
+    border-radius:999px;padding:6px 16px;font-size:.88rem;font-weight:600;margin-bottom:24px}
+  .hero h1{font-size:3rem;font-weight:800;line-height:1.25;margin-bottom:18px}
+  .hero h1 .hl{background:linear-gradient(90deg,var(--blue-bright),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p.sub{font-size:1.18rem;font-weight:400;color:#c3cede;max-width:660px;margin:0 auto 14px}
+  .hero .ver{font-size:.85rem;color:#8fa3c4;min-height:1.4em;margin-bottom:30px}
   .btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-  .btn{display:inline-flex;align-items:center;gap:9px;padding:13px 26px;border-radius:26px;font-size:1.05rem;font-weight:600;border:1px solid transparent;transition:box-shadow .15s,background .15s}
-  .btn:hover{text-decoration:none;box-shadow:0 2px 8px rgba(60,64,67,.3)}
-  .btn-primary{background:var(--blue);color:#fff}
-  .btn-primary:hover{background:var(--blue-dark)}
-  .btn-outline{background:#fff;color:var(--blue);border-color:#d2d9e3}
-  .btn-outline:hover{border-color:var(--blue)}
-  .btn small{font-weight:400;opacity:.85}
-  .hero .gh-link{margin-top:22px;font-size:.95rem}
-  .beta-note{display:inline-block;background:#fef7e0;border:1px solid #f2d48a;color:#7a5b00;border-radius:12px;padding:10px 18px;font-size:.92rem;margin-bottom:26px}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;border-radius:14px;font-size:1.05rem;font-weight:600;border:1px solid transparent;transition:transform .15s,box-shadow .15s,background .15s}
+  .btn:hover{text-decoration:none;transform:translateY(-2px)}
+  .btn-primary{background:linear-gradient(90deg,var(--blue),#2563eb);color:#fff;box-shadow:0 6px 20px rgba(59,130,246,.4)}
+  .btn-primary:hover{box-shadow:0 10px 26px rgba(59,130,246,.5)}
+  .btn-ghost{background:rgba(255,255,255,.07);color:#e6ecf5;border-color:rgba(255,255,255,.22)}
+  .btn-ghost:hover{background:rgba(255,255,255,.13)}
+  .btn small{font-weight:400;opacity:.85;font-size:.85rem}
+  .hero .gh-link{margin-top:26px;font-size:.95rem}
+  .hero .gh-link a{color:var(--blue-bright)}
+  .beta-note{display:inline-block;background:rgba(240,212,137,.12);border:1px solid rgba(240,212,137,.4);color:#f2dc9a;
+    border-radius:12px;padding:10px 20px;font-size:.92rem;margin-bottom:30px}
 
-  section{padding:52px 0}
-  section h2{font-size:1.7rem;margin-bottom:8px;text-align:center}
-  section .lead{text-align:center;color:var(--muted);max-width:600px;margin:0 auto 36px}
+  /* stats */
+  .stats{margin-top:-52px;position:relative;z-index:2}
+  .stats .strip{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 12px 34px rgba(16,28,58,.10);
+    display:grid;grid-template-columns:repeat(4,1fr);overflow:hidden}
+  .stat{padding:26px 12px;text-align:center}
+  .stat + .stat{border-inline-start:1px solid var(--line)}
+  .stat .num{font-size:1.7rem;font-weight:800;color:var(--blue);line-height:1.2}
+  .stat .lbl{font-size:.9rem;color:var(--muted)}
 
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
-  .card h3{font-size:1.08rem;margin-bottom:8px}
+  section{padding:64px 0}
+  section h2{font-size:1.85rem;font-weight:800;margin-bottom:10px;text-align:center}
+  section .lead{text-align:center;color:var(--muted);max-width:640px;margin:0 auto 40px}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;transition:box-shadow .2s,transform .2s}
+  .card:hover{box-shadow:0 10px 28px rgba(16,28,58,.09);transform:translateY(-3px)}
+  .card h3{font-size:1.1rem;font-weight:700;margin-bottom:8px}
   .card p{font-size:.95rem;color:var(--muted)}
-  .card .ic{font-size:1.5rem;margin-bottom:10px}
+  .card .ic{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:12px;
+    background:#eef4ff;font-size:1.4rem;margin-bottom:14px}
 
-  table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
-  th,td{padding:13px 16px;text-align:right;border-bottom:1px solid var(--line);font-size:.95rem}
-  th{background:#f1f3f4;font-weight:600}
+  /* steps */
+  .steps{max-width:720px;margin:0 auto;list-style:none;counter-reset:step}
+  .steps li{position:relative;padding:18px 76px 18px 20px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:14px}
+  .steps li::before{counter-increment:step;content:counter(step);position:absolute;top:50%;inset-inline-start:22px;transform:translateY(-50%);
+    width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--blue),#2563eb);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.05rem}
+  .steps li h3{font-size:1.02rem;font-weight:700;margin-bottom:2px}
+  .steps li p{font-size:.93rem;color:var(--muted)}
+
+  /* data table */
+  table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:0 4px 16px rgba(16,28,58,.05)}
+  th,td{padding:14px 16px;text-align:right;border-bottom:1px solid var(--line);font-size:.93rem}
+  th{background:#f1f4f9;font-weight:700}
   tr:last-child td{border-bottom:none}
   td.mut{color:var(--muted)}
+  td code{background:#eef1f6;border-radius:6px;padding:2px 8px;font-size:.86rem;direction:ltr;unicode-bidi:embed}
+  .table-note{text-align:center;color:var(--muted);font-size:.9rem;margin-top:14px}
 
-  .sources .card{margin-bottom:0}
   .src-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
 
-  .star{background:#fff;border:1px solid var(--line);border-radius:14px;padding:40px;text-align:center}
-  .star p{color:var(--muted);max-width:560px;margin:0 auto 22px}
-  .btn-star{background:#24292f;color:#fff}
-  .btn-star:hover{background:#000}
+  /* star */
+  .star{background:linear-gradient(160deg,var(--navy2),#14327e);color:#fff;border-radius:22px;padding:52px 40px;text-align:center;position:relative;overflow:hidden}
+  .star::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(96,165,250,.14) 1.5px,transparent 1.5px);background-size:30px 30px}
+  .star > *{position:relative}
+  .star h2{color:#fff}
+  .star p{color:#c3cede;max-width:600px;margin:0 auto 26px}
+  .btn-star{background:#fff;color:var(--navy);font-weight:700}
+  .btn-star:hover{background:#eef2f8}
+  .btn-outline-light{background:transparent;color:#e6ecf5;border-color:rgba(255,255,255,.3)}
+  .btn-outline-light:hover{background:rgba(255,255,255,.08)}
 
-  footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:.85rem;text-align:center}
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--muted);font-size:.85rem;text-align:center}
   footer p{margin-bottom:6px}
-  @media (max-width:600px){
-    .hero h1{font-size:1.9rem}
+
+  @media (max-width:720px){
+    .hero h1{font-size:2.05rem}
+    .hero{padding:60px 0 80px}
+    .stats .strip{grid-template-columns:repeat(2,1fr)}
+    .stat:nth-child(3){border-inline-start:none}
+    .stat:nth-child(n+3){border-top:1px solid var(--line)}
     nav{display:none}
+    th,td{padding:11px 10px;font-size:.85rem}
+    .star{padding:40px 22px}
   }
 </style>
 </head>
@@ -80,9 +136,10 @@
 
 <header>
   <div class="wrap">
-    <div class="logo">🗺️ Pocket<span>IL</span></div>
+    <div class="logo"><img src="/logo-p.png" alt="P">ocket<span class="il">IL</span></div>
     <nav>
       <a href="#features">מאפיינים</a>
+      <a href="#install">התקנה</a>
       <a href="#data">חבילת הנתונים</a>
       <a href="#sources">מקורות ורישיונות</a>
       <a href="#contact">יצירת קשר</a>
@@ -91,78 +148,102 @@
   </div>
 </header>
 
-<div class="wrap">
-
-  <section class="hero" id="download">
+<section class="hero" id="download">
+  <div class="wrap">
+    <div class="pill">קוד פתוח · חינם לחלוטין · בלי מעקב</div>
     <h1>כל ישראל בכיס שלך.<br><span class="hl">100% בלי אינטרנט.</span></h1>
-    <p class="sub">PocketIL היא אפליקציית אנדרויד חינמית ובקוד פתוח: מפה מלאה של ישראל, חיפוש מיידי של עסקים וניווט צעד-אחר-צעד בעברית — הכל עובד אופליין, בלי חיבור לרשת בכלל.</p>
+    <p class="sub">PocketIL היא אפליקציית אנדרויד חינמית בקוד פתוח: מפה מלאה של ישראל, חיפוש מיידי של עסקים, וניווט צעד אחר צעד בעברית. הכל עובד אופליין, בלי חיבור לרשת בכלל.</p>
     <div class="ver" id="version-line"></div>
-    <div class="beta-note">🚧 שימו לב: PocketIL היא גרסה נסיונית (בטא). ייתכנו תקלות ושינויים — נשמח מאוד לדיווחים ולהצעות!</div>
+    <div class="beta-note">🚧 PocketIL בגרסת בטא (נסיונית): ייתכנו תקלות ושינויים, ונשמח לכל דיווח או הצעה.</div>
     <div class="btns">
       <a class="btn btn-primary" href="https://github.com/jcool-j/PocketIL/releases/download/app-latest/app-universal-release.apk">
-        ⬇️ הורדת האפליקציה <small>(APK)</small>
+        ⬇️ הורדת האפליקציה <small>(APK · כ-55MB)</small>
       </a>
-      <a class="btn btn-outline" id="data-btn" href="https://github.com/jcool-j/PocketIL/releases/download/data-2026-12/israel_data_pack.zip">
-        📦 הורדת חבילת הנתונים <small>(zip)</small>
+      <a class="btn btn-ghost" id="data-btn" href="https://github.com/jcool-j/PocketIL/releases/download/data-2026-12/israel_data_pack.zip">
+        📦 הורדת חבילת הנתונים <small>(ZIP · כ-204MB)</small>
       </a>
     </div>
     <div class="gh-link">
       <a href="https://github.com/jcool-j/PocketIL" target="_blank" rel="noopener">צפייה בקוד המקור בגיטהאב ←</a>
     </div>
-  </section>
+  </div>
+</section>
+
+<div class="wrap">
+
+  <div class="stats">
+    <div class="strip">
+      <div class="stat"><div class="num">269,052</div><div class="lbl">מקומות בישראל</div></div>
+      <div class="stat"><div class="num">85%</div><div class="lbl">מהם עם מספר טלפון</div></div>
+      <div class="stat"><div class="num">122,643</div><div class="lbl">מקומות עם אתר</div></div>
+      <div class="stat"><div class="num">3</div><div class="lbl">קבצי נתונים, הורדה אחת</div></div>
+    </div>
+  </div>
 
   <section id="features">
     <h2>מה האפליקציה עושה</h2>
-    <p class="lead">המפה, העסקים והניווט יושבים על המכשיר שלך. אין שרתים, אין מעקב, אין תלות בקליטה.</p>
+    <p class="lead">המפה, העסקים והניווט יושבים על המכשיר שלך. בלי שרתים, בלי מעקב, ובלי תלות בקליטה.</p>
     <div class="grid">
-      <div class="card"><div class="ic">🗺️</div><h3>מפה אופליין מלאה</h3><p>כבישים, בניינים, שמות רחובות ופארקים מ-OpenStreetMap, בקטור tiles מהירים שנטענים מהזיכרון — גם במצב טיסה.</p></div>
-      <div class="card"><div class="ic">🔍</div><h3>חיפוש עסקים מיידי</h3><p>כ-269,000 מקומות בישראל, 85% מהם עם מספר טלפון. חיפוש טקסט מיידי וחיפוש "קרוב אליי" ממוין לפי ה-GPS שלך.</p></div>
-      <div class="card"><div class="ic">🧭</div><h3>ניווט בעברית</h3><p>הוראות נסיעה צעד-אחר-צעד בעברית (GraphHopper), מחושבות על המכשיר — בלי לשלוח את המיקום שלך לאף אחד.</p></div>
-      <div class="card"><div class="ic">🔄</div><h3>עדכוני נתונים שוטפים</h3><p>צנרת אוטומטית בונה מחדש את הנתונים מדי חודש. האפליקציה בודקת ומודיעה כשיש עדכון — ההורדה בשליטתך.</p></div>
-      <div class="card"><div class="ic">🔓</div><h3>קוד פתוח</h3><p>הקוד פתוח תחת GPL-3.0 והנתונים מגיעים ממקורות פתוחים. אפשר לבדוק כל שורה ולתרום.</p></div>
-      <div class="card"><div class="ic">🔒</div><h3>פרטיות מלאה</h3><p>כל החיפושים והניווט מתבצעים מקומית. האפליקציה לא שולחת דבר לשום שרת.</p></div>
+      <div class="card"><div class="ic">🗺️</div><h3>מפה אופליין מלאה</h3><p>כבישים, בניינים, שמות רחובות ופארקים מ-OpenStreetMap, באריחי וקטור קלים שיושבים במכשיר. עובד גם במצב טיסה.</p></div>
+      <div class="card"><div class="ic">🔍</div><h3>חיפוש עסקים מיידי</h3><p>חיפוש טקסט מיידי, וחיפוש "קרוב אליי" שממוין לפי ה-GPS שלך. מספרי טלפון ואתרים זמינים בלחיצה.</p></div>
+      <div class="card"><div class="ic">🧭</div><h3>ניווט בעברית</h3><p>הוראות נסיעה צעד אחר צעד בעברית (GraphHopper), מחושבות על המכשיר עצמו. המיקום שלך לא נשלח לאף אחד.</p></div>
+      <div class="card"><div class="ic">🔄</div><h3>עדכוני נתונים שוטפים</h3><p>צנרת אוטומטית בונה את הנתונים מחדש מדי חודש. האפליקציה בודקת ומודיעה כשיש עדכון, וההורדה תמיד בשליטתך.</p></div>
+      <div class="card"><div class="ic">🔓</div><h3>קוד פתוח</h3><p>קוד המקור פתוח תחת GPL-3.0, והנתונים מגיעים ממקורות פתוחים. אפשר לבדוק כל שורה ולתרום.</p></div>
+      <div class="card"><div class="ic">🔒</div><h3>פרטיות מלאה</h3><p>כל החיפושים והניווט מתבצעים מקומית על המכשיר. האפליקציה לא שולחת דבר לאף שרת.</p></div>
     </div>
+  </section>
+
+  <section id="install">
+    <h2>איך מתחילים</h2>
+    <p class="lead">שלוש דקות, וכל ישראל אצלך במכשיר.</p>
+    <ol class="steps">
+      <li><h3>מורידים את האפליקציה</h3><p>לוחצים על כפתור ההורדה למעלה ומקבלים את קובץ ה-APK העדכני ביותר.</p></li>
+      <li><h3>מתקינים</h3><p>פותחים את הקובץ במכשיר. אנדרויד עשוי לבקש אישור להתקנה ממקור חיצוני.</p></li>
+      <li><h3>מורידים את חבילת הנתונים</h3><p>בהפעלה הראשונה האפליקציה תציע להוריד את הנתונים (כ-204MB, מומלץ ב-Wi-Fi).</p></li>
+      <li><h3>זהו, הכל אופליין</h3><p>המפה, החיפוש והניווט עובדים לחלוטין בלי אינטרנט.</p></li>
+    </ol>
   </section>
 
   <section id="data">
     <h2>חבילת הנתונים</h2>
-    <p class="lead">כל ישראל בקובץ zip אחד (כ-204MB) שהאפליקציה מורידה ומאמתת לבד — או להורדה ידנית מהגיטהאב.</p>
+    <p class="lead">כל ישראל בקובץ zip אחד (כ-204MB) שהאפליקציה מורידה ומאמתת בעצמה. אפשר גם להוריד ידנית מגיטהאב.</p>
     <table>
-      <tr><th>קובץ</th><th>פורמט</th><th>תפקיד</th></tr>
-      <tr><td>israel_map.pmtiles</td><td class="mut">PMTiles (וקטור)</td><td class="mut">ציור המפה: כבישים, בניינים, שמות רחובות, פארקים</td></tr>
-      <tr><td>israel_directory.db</td><td class="mut">SQLite (FTS5)</td><td class="mut">עסקים, כתובות וטלפונים — חיפוש טקסט מיידי וחיפוש לפי קרבה</td></tr>
-      <tr><td>israel_routing.zip</td><td class="mut">גרף GraphHopper</td><td class="mut">ניווט אופליין צעד-אחר-צעד עם הוראות בעברית</td></tr>
+      <tr><th>קובץ</th><th>פורמט</th><th>גודל</th><th>תפקיד</th></tr>
+      <tr><td><code>israel_map.pmtiles</code></td><td class="mut">PMTiles (וקטור)</td><td class="mut">כ-95MB</td><td class="mut">ציור המפה: כבישים, בניינים, שמות רחובות, פארקים</td></tr>
+      <tr><td><code>israel_directory.db</code></td><td class="mut">SQLite (FTS5)</td><td class="mut">כ-89MB</td><td class="mut">עסקים, כתובות וטלפונים: חיפוש טקסט מיידי וחיפוש לפי קרבה</td></tr>
+      <tr><td><code>israel_routing.zip</code></td><td class="mut">גרף GraphHopper 9.1</td><td class="mut">כ-77MB</td><td class="mut">ניווט אופליין צעד אחר צעד עם הוראות בעברית</td></tr>
     </table>
+    <p class="table-note">חבילת ה-zip מכילה את שלושת הקבצים ביחד, בדחיסה.</p>
   </section>
 
   <section id="sources" class="sources">
     <h2>מקורות נתונים ורישיונות</h2>
-    <p class="lead">האפליקציה בנויה על נתונים פתוחים, ומקרדיט מלא ניתן לכל מקור גם במסך "אודות" באפליקציה.</p>
+    <p class="lead">האפליקציה בנויה על נתונים פתוחים, וקרדיט מלא ניתן לכל מקור גם במסך "אודות" באפליקציה.</p>
     <div class="src-grid">
-      <div class="card"><h3>OpenStreetMap</h3><p>מפה, כבישים ונקודות עניין<br>רישיון: ODbL — © OpenStreetMap contributors</p></div>
-      <div class="card"><h3>Overture Maps</h3><p>עסקים, טלפונים ואתרים<br>רישיון: CDLA-Permissive 2.0</p></div>
-      <div class="card"><h3>data.gov.il</h3><p>מאגרים ממשלתיים רשמיים, טבלאות ערים ורחובות<br>רישיון: רישיון ממשלתי פתוח</p></div>
-      <div class="card"><h3>AllThePlaces</h3><p>שעות פתיחה של סניפי רשתות<br>רישיון: CC0</p></div>
+      <div class="card"><h3>OpenStreetMap</h3><p>מפה, כבישים ונקודות עניין.<br>רישיון ODbL, © OpenStreetMap contributors</p></div>
+      <div class="card"><h3>Overture Maps</h3><p>עסקים, טלפונים ואתרים.<br>רישיון CDLA-Permissive 2.0</p></div>
+      <div class="card"><h3>data.gov.il</h3><p>מאגרים ממשלתיים רשמיים, טבלאות ערים ורחובות.<br>רישיון ממשלתי פתוח</p></div>
+      <div class="card"><h3>AllThePlaces</h3><p>שעות פתיחה של סניפי רשתות.<br>רישיון CC0</p></div>
     </div>
   </section>
 
   <section id="github">
     <div class="star">
       <h2>הפרויקט פתוח לכולם</h2>
-      <p>הקוד, הצנרת שבונה את הנתונים והאפליקציה — הכל בגיטהאב. אם PocketIL עזרה לך, נשמח מאוד לכוכב ⭐ בפרויקט: זה עוזר לאחרים למצוא אותו, ומראה ששווה להמשיך ולפתח. ואם מצאת באג או שיש לך רעיון — אפשר לפתוח issue בכל רגע.</p>
+      <p>הקוד, הצנרת שבונה את הנתונים והאפליקציה עצמה פתוחים בגיטהאב. אם PocketIL עזרה לך, נשמח מאוד לכוכב בפרויקט: זה עוזר לאחרים למצוא אותו, ומראה ששווה להמשיך לפתח. מצאת באג או שיש לך רעיון? אפשר לפתוח issue בכל רגע.</p>
       <div class="btns">
         <a class="btn btn-star" href="https://github.com/jcool-j/PocketIL" target="_blank" rel="noopener">⭐ לתת כוכב בגיטהאב</a>
-        <a class="btn btn-outline" href="https://github.com/jcool-j/PocketIL/issues" target="_blank" rel="noopener">דיווח על בעיה או הצעה לשיפור</a>
+        <a class="btn btn-outline-light" href="https://github.com/jcool-j/PocketIL/issues" target="_blank" rel="noopener">דיווח על בעיה או הצעה לשיפור</a>
       </div>
     </div>
   </section>
 
   <section id="contact">
     <h2>יצירת קשר</h2>
-    <p class="lead">שאלות, בעיות, הצעות לשיפור או סתם לספר שהאפליקציה עזרה:</p>
+    <p class="lead">שאלות, בעיות, הצעות לשיפור, או סתם לספר שהאפליקציה עזרה:</p>
     <div class="grid">
       <div class="card"><div class="ic">💬</div><h3>מתמחים טופ</h3><p>אפשר לפנות אליי ישירות בפרופיל שלי בפורום מתמחים טופ, שם גם מתפרסמים עדכונים על הפרויקט.</p><p style="margin-top:10px"><a href="https://mitmachim.top/user/הבריסקער-רב" target="_blank" rel="noopener">הפרופיל שלי במתמחים טופ ←</a></p></div>
-      <div class="card"><div class="ic">🐛</div><h3>גיטהאב Issues</h3><p>נתקלת בבעיה או שיש לך הצעה לשיפור? פתח issue בפרויקט — זו הדרך הכי מהירה לטפל בזה.</p><p style="margin-top:10px"><a href="https://github.com/jcool-j/PocketIL/issues" target="_blank" rel="noopener">פתיחת issue בגיטהאב ←</a></p></div>
+      <div class="card"><div class="ic">🐛</div><h3>גיטהאב Issues</h3><p>נתקלת בבעיה או שיש לך הצעה לשיפור? פתח issue בפרויקט, זו הדרך הכי מהירה לטפל בזה.</p><p style="margin-top:10px"><a href="https://github.com/jcool-j/PocketIL/issues" target="_blank" rel="noopener">פתיחת issue בגיטהאב ←</a></p></div>
     </div>
   </section>
 
@@ -170,7 +251,7 @@
 
 <footer>
   <div class="wrap">
-    <p>PocketIL — מפות אופליין ואינדקס עסקים של ישראל · קוד פתוח GPL-3.0</p>
+    <p>PocketIL | מפות אופליין ומדריך עסקים של ישראל · קוד פתוח GPL-3.0</p>
     <p>© OpenStreetMap contributors · Overture Maps Foundation · data.gov.il · AllThePlaces</p>
     <p><a href="https://github.com/jcool-j/PocketIL" target="_blank" rel="noopener">github.com/jcool-j/PocketIL</a></p>
   </div>
