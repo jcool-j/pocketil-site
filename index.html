@@ -1,344 +1,479 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="he" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PocketIL | מפות אופליין ומדריך עסקים של ישראל</title>
-<meta name="description" content="PocketIL: מפות אופליין, חיפוש עסקים וניווט בישראל, הכל בלי חיבור לאינטרנט. אפליקציית אנדרואיד חינמית בקוד פתוח.">
-<meta property="og:title" content="PocketIL | כל ישראל בכיס, בלי אינטרנט">
-<meta property="og:description" content="מפות אופליין, מדריך עסקים וניווט בעברית. אפליקציית אנדרואיד חינמית בקוד פתוח.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://pocketil.pages.dev/">
-<meta property="og:image" content="https://raw.githubusercontent.com/jcool-j/PocketIL/main/app/src/main/res/drawable-nodpi/ic_launcher_foreground.png">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" href="data:image/png;base64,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">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --blue:#3b82f6; --blue-bright:#60a5fa; --cyan:#22d3ee;
-    --navy:#0b1220; --navy2:#101c3a;
-    --ink:#16181d; --muted:#5c6472; --bg:#f6f7f9; --card:#ffffff; --line:#e4e7ec;
-    --green:#16a34a; --amber-bg:#fff8e6; --amber-line:#f0d489; --amber-ink:#7a5b00;
-    --radius:16px;
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{font-family:"Heebo","Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
-  a{color:var(--blue);text-decoration:none}
-  a:hover{text-decoration:underline}
-  .wrap{max-width:1020px;margin:0 auto;padding:0 22px}
-
-  /* header */
-  header{position:sticky;top:0;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:10}
-  header .wrap{display:flex;align-items:center;gap:24px;height:60px}
-  .logo{display:flex;align-items:center;font-size:1.3rem;font-weight:800;color:var(--ink);letter-spacing:.2px;direction:ltr}
-  .logo img{height:34px;width:auto;margin-right:1px}
-  .logo .il{color:var(--blue)}
-  nav{margin-inline-start:auto;display:flex;gap:20px;font-size:.95rem;font-weight:500}
-  nav a{color:var(--muted)}
-  nav a:hover{color:var(--blue);text-decoration:none}
-
-  /* hero */
-  .hero{background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 55%,#14327e 100%);color:#fff;text-align:center;padding:84px 0 96px;position:relative;overflow:hidden}
-  .hero::before{content:"";position:absolute;inset:0;
-    background-image:radial-gradient(rgba(96,165,250,.16) 1.5px,transparent 1.5px);
-    background-size:34px 34px;mask-image:linear-gradient(to bottom,black,transparent 88%)}
-  .hero .wrap{position:relative}
-  .pill{display:inline-block;background:rgba(96,165,250,.14);border:1px solid rgba(96,165,250,.35);color:var(--blue-bright);
-    border-radius:999px;padding:6px 16px;font-size:.88rem;font-weight:600;margin-bottom:24px}
-  .hero h1{font-size:3rem;font-weight:800;line-height:1.25;margin-bottom:18px}
-  .hero h1 .hl{background:linear-gradient(90deg,var(--blue-bright),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .hero p.sub{font-size:1.18rem;font-weight:400;color:#c3cede;max-width:660px;margin:0 auto 14px}
-  .hero .ver{font-size:.85rem;color:#8fa3c4;min-height:1.4em;margin-bottom:30px}
-  .btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-  .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;border-radius:14px;font-size:1.05rem;font-weight:600;border:1px solid transparent;transition:transform .15s,box-shadow .15s,background .15s}
-  .btn:hover{text-decoration:none;transform:translateY(-2px)}
-  .btn-primary{background:linear-gradient(90deg,var(--blue),#2563eb);color:#fff;box-shadow:0 6px 20px rgba(59,130,246,.4)}
-  .btn-primary:hover{box-shadow:0 10px 26px rgba(59,130,246,.5)}
-  .btn-ghost{background:rgba(255,255,255,.07);color:#e6ecf5;border-color:rgba(255,255,255,.22)}
-  .btn-ghost:hover{background:rgba(255,255,255,.13)}
-  .btn small{font-weight:400;opacity:.85;font-size:.85rem}
-  .hero .gh-link{margin-top:26px;font-size:.95rem}
-  .hero .gh-link a{color:var(--blue-bright)}
-  .beta-note{display:inline-block;background:rgba(240,212,137,.12);border:1px solid rgba(240,212,137,.4);color:#f2dc9a;
-    border-radius:12px;padding:10px 20px;font-size:.92rem;margin-bottom:30px}
-
-  /* stats */
-  .stats{margin-top:-52px;position:relative;z-index:2}
-  .stats .strip{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 12px 34px rgba(16,28,58,.10);
-    display:grid;grid-template-columns:repeat(4,1fr);overflow:hidden}
-  .stat{padding:26px 12px;text-align:center}
-  .stat + .stat{border-inline-start:1px solid var(--line)}
-  .stat .num{font-size:1.7rem;font-weight:800;color:var(--blue);line-height:1.2}
-  .stat .lbl{font-size:.9rem;color:var(--muted)}
-
-  section{padding:64px 0}
-  section h2{font-size:1.85rem;font-weight:800;margin-bottom:10px;text-align:center}
-  section .lead{text-align:center;color:var(--muted);max-width:640px;margin:0 auto 40px}
-
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;transition:box-shadow .2s,transform .2s}
-  .card:hover{box-shadow:0 10px 28px rgba(16,28,58,.09);transform:translateY(-3px)}
-  .card h3{font-size:1.1rem;font-weight:700;margin-bottom:8px}
-  .card p{font-size:.95rem;color:var(--muted)}
-  .card .ic{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:12px;
-    background:#eef4ff;font-size:1.4rem;margin-bottom:14px}
-
-  /* steps */
-  .steps{max-width:720px;margin:0 auto;list-style:none;counter-reset:step}
-  .steps li{position:relative;padding:18px 76px 18px 20px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:14px}
-  .steps li::before{counter-increment:step;content:counter(step);position:absolute;top:50%;inset-inline-start:22px;transform:translateY(-50%);
-    width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--blue),#2563eb);color:#fff;
-    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.05rem}
-  .steps li h3{font-size:1.02rem;font-weight:700;margin-bottom:2px}
-  .steps li p{font-size:.93rem;color:var(--muted)}
-
-  /* data table */
-  table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:0 4px 16px rgba(16,28,58,.05)}
-  th,td{padding:14px 16px;text-align:right;border-bottom:1px solid var(--line);font-size:.93rem}
-  th{background:#f1f4f9;font-weight:700}
-  tr:last-child td{border-bottom:none}
-  td.mut{color:var(--muted)}
-  td code{background:#eef1f6;border-radius:6px;padding:2px 8px;font-size:.86rem;direction:ltr;unicode-bidi:embed}
-  .table-note{text-align:center;color:var(--muted);font-size:.9rem;margin-top:14px}
-
-  .src-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-
-  /* star */
-  .star{background:linear-gradient(160deg,var(--navy2),#14327e);color:#fff;border-radius:22px;padding:52px 40px;text-align:center;position:relative;overflow:hidden}
-  .star::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(96,165,250,.14) 1.5px,transparent 1.5px);background-size:30px 30px}
-  .star > *{position:relative}
-  .star h2{color:#fff}
-  .star p{color:#c3cede;max-width:600px;margin:0 auto 26px}
-  .btn-star{background:#fff;color:var(--navy);font-weight:700}
-  .btn-star:hover{background:#eef2f8}
-  .btn-outline-light{background:transparent;color:#e6ecf5;border-color:rgba(255,255,255,.3)}
-  .btn-outline-light:hover{background:rgba(255,255,255,.08)}
-
-  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--muted);font-size:.85rem;text-align:center}
-  footer p{margin-bottom:6px}
-
-  @media (max-width:720px){
-    .hero h1{font-size:2.05rem}
-    .hero{padding:60px 0 80px}
-    .stats .strip{grid-template-columns:repeat(2,1fr)}
-    .stat:nth-child(3){border-inline-start:none}
-    .stat:nth-child(n+3){border-top:1px solid var(--line)}
-    nav{display:none}
-    th,td{padding:11px 10px;font-size:.85rem}
-    .star{padding:40px 22px}
-    .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
-    .table-scroll table{min-width:560px}
-  }
-
-  /* apk chooser */
-  .apk-modal{position:fixed;inset:0;background:rgba(11,18,32,.6);display:none;align-items:center;justify-content:center;padding:16px;z-index:100}
-  .apk-modal.open{display:flex}
-  .apk-box{background:#fff;color:var(--ink);border-radius:var(--radius);max-width:520px;width:100%;max-height:92vh;overflow:auto;padding:22px;text-align:right;box-shadow:0 20px 60px rgba(0,0,0,.35)}
-  .apk-box h3{font-size:1.25rem;margin-bottom:4px}
-  .apk-box p.lead{color:var(--muted);font-size:.95rem;margin-bottom:14px}
-  .apk-opt{display:block;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;color:var(--ink);text-decoration:none}
-  .apk-opt:hover{border-color:var(--blue);text-decoration:none;background:#f3f8ff}
-  .apk-opt b{font-size:1.05rem}
-  .apk-opt .sz{float:left;color:var(--muted);font-size:.85rem;direction:ltr}
-  .apk-opt .rec{display:inline-block;background:var(--green);color:#fff;font-size:.72rem;border-radius:999px;padding:0 8px;margin-inline-start:6px}
-  .apk-opt span.d{display:block;color:var(--muted);font-size:.9rem;margin-top:2px}
-  .apk-close{background:none;border:0;color:var(--muted);font:inherit;cursor:pointer;margin-top:4px}
-</style>
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f8f5">
+  <title>PocketIL — ישראל בכיס. גם בלי קליטה.</title>
+  <meta name="description" content="PocketIL היא אפליקציית אנדרואיד חינמית בקוד פתוח עם מפה, חיפוש עסקים וניווט אופליין בכל ישראל.">
+  <meta property="og:title" content="PocketIL — ישראל בכיס. גם בלי קליטה.">
+  <meta property="og:description" content="מפה, עסקים וניווט בישראל — גם בלי חיבור לאינטרנט.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://pocketil.pages.dev/">
+  <meta property="og:image" content="https://raw.githubusercontent.com/jcool-j/PocketIL/main/app/src/main/res/drawable-nodpi/ic_launcher_foreground.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/jcool-j/PocketIL/main/app/src/main/res/drawable-nodpi/ic_launcher_foreground.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17231e;
+      --muted: #64736c;
+      --paper: #f6f8f5;
+      --white: #fff;
+      --line: #e3eae4;
+      --green: #176b4a;
+      --green-dark: #104b37;
+      --mint: #dff2e8;
+      --lime: #c8ed75;
+      --blue: #dcecf4;
+      --shadow: 0 24px 70px rgba(22, 53, 39, .12);
+      --radius: 24px;
+      font-family: Heebo, "Segoe UI", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body { margin: 0; background: var(--paper); color: var(--ink); line-height: 1.65; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .container { width: min(1160px, calc(100% - 44px)); margin-inline: auto; }
+    .site-header { position: sticky; top: 0; z-index: 30; background: rgba(246,248,245,.88); border-bottom: 1px solid rgba(220,230,222,.8); backdrop-filter: blur(16px); }
+    .nav-row { min-height: 76px; display: flex; align-items: center; gap: 30px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; direction: ltr; font-weight: 900; font-size: 1.38rem; letter-spacing: -.7px; white-space: nowrap; }
+    .brand-mark { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 13px; color: #fff; background: var(--green); box-shadow: 0 5px 14px rgba(23,107,74,.2); }
+    .brand-mark svg { width: 23px; height: 23px; }
+    .brand span:last-child { color: var(--green); }
+    .nav-links { display: flex; align-items: center; gap: 26px; margin-inline-start: auto; }
+    .nav-links a { color: #53635b; font-size: .94rem; font-weight: 600; transition: color .2s; }
+    .nav-links a:hover { color: var(--green); }
+    .nav-cta, .button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; border-radius: 14px; padding: 12px 20px; font-weight: 800; transition: transform .18s, box-shadow .18s, background .18s; cursor: pointer; border: 1px solid transparent; }
+    .nav-cta, .button-primary { background: var(--green); color: #fff; box-shadow: 0 8px 20px rgba(23,107,74,.17); }
+    .nav-cta:hover, .button-primary:hover { background: var(--green-dark); transform: translateY(-2px); box-shadow: 0 12px 24px rgba(23,107,74,.22); }
+    .menu-toggle { display: none; margin-inline-start: auto; border: 1px solid var(--line); background: #fff; width: 44px; height: 44px; border-radius: 13px; color: var(--ink); cursor: pointer; }
+    .menu-toggle svg { width: 21px; height: 21px; }
+    .hero { position: relative; overflow: hidden; padding: 76px 0 90px; }
+    .hero::before { content: ""; position: absolute; width: 700px; height: 700px; border-radius: 50%; background: radial-gradient(circle, rgba(198,231,211,.65), rgba(198,231,211,0) 68%); inset: -280px auto auto -180px; pointer-events: none; }
+    .hero-grid { display: grid; grid-template-columns: 1.02fr .98fr; align-items: center; gap: 70px; position: relative; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 7px 13px; background: #e8f3eb; color: var(--green); border: 1px solid #d5e9db; border-radius: 999px; font-size: .84rem; font-weight: 800; }
+    .eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: #2b9b66; box-shadow: 0 0 0 4px rgba(43,155,102,.12); }
+    h1 { max-width: 620px; margin: 23px 0 18px; font-size: clamp(2.7rem, 5.2vw, 4.7rem); line-height: 1.08; letter-spacing: -2.2px; font-weight: 900; }
+    h1 em { color: var(--green); font-style: normal; }
+    .hero-copy { max-width: 550px; color: var(--muted); font-size: 1.17rem; line-height: 1.85; margin: 0 0 28px; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .button { min-height: 52px; padding-inline: 22px; }
+    .button svg { width: 19px; height: 19px; }
+    .button-secondary { background: #fff; color: var(--ink); border-color: var(--line); }
+    .button-secondary:hover { background: #f0f5f1; transform: translateY(-2px); }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 22px; color: #718078; font-size: .86rem; font-weight: 600; }
+    .hero-meta span { display: inline-flex; align-items: center; gap: 6px; }
+    .hero-meta svg { width: 15px; height: 15px; color: var(--green); }
+    .visual-stage { min-height: 520px; display: grid; place-items: center; position: relative; }
+    .visual-glow { position: absolute; width: 440px; height: 440px; border-radius: 50%; background: linear-gradient(145deg,#d8efdf,#e8f1e9); }
+    .phone { position: relative; z-index: 2; width: 270px; height: 500px; padding: 10px; border-radius: 38px; background: #18231f; box-shadow: 0 35px 65px rgba(20,45,32,.25), inset 0 0 0 2px #52645b; transform: rotate(-5deg); }
+    .phone-screen { height: 100%; overflow: hidden; border-radius: 29px; background: #f4f7f3; position: relative; }
+    .phone-top { height: 32px; background: #fff; display: flex; align-items: center; justify-content: center; }
+    .phone-notch { width: 76px; height: 14px; border-radius: 0 0 11px 11px; background: #17231e; }
+    .app-topbar { height: 54px; background: #fff; display: flex; align-items: center; justify-content: space-between; padding: 0 15px; border-bottom: 1px solid #e6ece6; }
+    .app-topbar strong { font-size: 1rem; }
+    .app-topbar small { color: #819087; font-size: .68rem; }
+    .map-area { position: absolute; inset: 86px 0 0; overflow: hidden; background-color: #e7eee5; background-image: linear-gradient(25deg,transparent 46%,rgba(255,255,255,.95) 47%,rgba(255,255,255,.95) 49%,transparent 50%),linear-gradient(112deg,transparent 43%,rgba(255,255,255,.95) 44%,rgba(255,255,255,.95) 46%,transparent 47%),linear-gradient(0deg,transparent 47%,rgba(255,255,255,.75) 48%,rgba(255,255,255,.75) 50%,transparent 51%),linear-gradient(70deg,transparent 48%,rgba(255,255,255,.8) 49%,rgba(255,255,255,.8) 51%,transparent 52%); background-size: 145px 130px,170px 155px,100px 100px,190px 170px; }
+    .map-area::before { content: ""; position: absolute; width: 120%; height: 80px; top: 48%; right: -10%; background: #c6dfd0; border: 7px solid rgba(255,255,255,.8); transform: rotate(-24deg); border-radius: 50%; }
+    .map-area::after { content: ""; position: absolute; width: 75%; height: 54px; top: 15%; right: 10%; background: #d4e4ce; border: 5px solid rgba(255,255,255,.75); transform: rotate(38deg); border-radius: 40px; }
+    .map-label { position: absolute; z-index: 2; color: #718578; font-size: .58rem; font-weight: 700; }
+    .map-label.one { top: 20%; right: 12%; }.map-label.two { top: 66%; right: 65%; }.map-label.three { top: 42%; right: 43%; }
+    .map-pin { position: absolute; z-index: 4; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50% 50% 50% 8px; transform: rotate(-45deg); background: var(--green); color: #fff; box-shadow: 0 4px 12px rgba(23,107,74,.3); }
+    .map-pin svg { width: 17px; height: 17px; transform: rotate(45deg); }
+    .pin-a { top: 34%; right: 56%; }.pin-b { top: 61%; right: 23%; width: 27px; height: 27px; background: #d59c35; }
+    .map-search { position: absolute; z-index: 5; top: 15px; right: 13px; left: 13px; background: #fff; border-radius: 12px; padding: 10px 12px; display: flex; align-items: center; gap: 8px; box-shadow: 0 5px 18px rgba(40,60,45,.1); font-size: .68rem; color: #8a9890; }
+    .map-search svg { width: 15px; height: 15px; color: var(--green); }
+    .map-bottom { position: absolute; z-index: 6; bottom: 13px; right: 12px; left: 12px; padding: 12px; background: #fff; border-radius: 15px; box-shadow: 0 8px 24px rgba(40,60,45,.14); }
+    .map-bottom strong { display: block; font-size: .78rem; }.map-bottom span { color: #77867d; font-size: .64rem; }
+    .map-bottom .route-line { height: 4px; border-radius: 9px; background: linear-gradient(90deg,#23855a 0 72%,#e5ece6 72%); margin-top: 10px; }
+    .float-card { position: absolute; z-index: 4; display: flex; align-items: center; gap: 11px; background: #fff; border: 1px solid rgba(224,234,225,.9); border-radius: 16px; padding: 12px 15px; box-shadow: var(--shadow); }
+    .float-card strong { display: block; font-size: .88rem; }.float-card small { display: block; color: var(--muted); font-size: .72rem; }
+    .float-icon { width: 37px; height: 37px; display: grid; place-items: center; border-radius: 12px; background: var(--mint); color: var(--green); }
+    .float-icon svg { width: 19px; height: 19px; }
+    .float-one { top: 90px; right: -4px; }.float-two { bottom: 70px; left: -10px; }
+    .trust-strip { border-block: 1px solid var(--line); background: rgba(255,255,255,.65); }
+    .trust-inner { min-height: 92px; display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+    .trust-intro { color: #7a8981; font-size: .88rem; font-weight: 600; }
+    .trust-item { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: .95rem; }
+    .trust-item svg { width: 21px; height: 21px; color: var(--green); }
+    section.content-section { padding: 104px 0; }
+    .section-heading { max-width: 680px; margin: 0 auto 48px; text-align: center; }
+    .section-kicker { color: var(--green); font-weight: 800; font-size: .83rem; letter-spacing: .3px; }
+    h2 { margin: 9px 0 12px; font-size: clamp(2rem,3.4vw,3rem); line-height: 1.2; letter-spacing: -1px; font-weight: 900; }
+    .section-heading p { margin: 0; color: var(--muted); font-size: 1.05rem; }
+    .feature-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+    .feature-card { min-height: 230px; padding: 28px; background: #fff; border: 1px solid var(--line); border-radius: 22px; transition: transform .2s, box-shadow .2s; }
+    .feature-card:hover { transform: translateY(-4px); box-shadow: 0 16px 35px rgba(22,53,39,.08); }
+    .feature-icon { width: 50px; height: 50px; display: grid; place-items: center; border-radius: 16px; background: #eaf4ed; color: var(--green); margin-bottom: 22px; }
+    .feature-icon svg { width: 24px; height: 24px; }
+    .feature-card h3 { margin: 0 0 8px; font-size: 1.12rem; font-weight: 800; }
+    .feature-card p { margin: 0; color: var(--muted); font-size: .94rem; }
+    .offline-panel { background: #153c2d; color: #fff; border-radius: 30px; overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; min-height: 390px; }
+    .offline-copy { padding: 58px 58px 54px; align-self: center; }
+    .offline-copy .section-kicker { color: var(--lime); }
+    .offline-copy h2 { max-width: 470px; }
+    .offline-copy p { max-width: 490px; color: #c6d8ce; font-size: 1rem; }
+    .offline-points { display: grid; gap: 12px; margin-top: 25px; }
+    .offline-points span { display: flex; align-items: center; gap: 10px; color: #edf7f0; font-weight: 600; }
+    .offline-points svg { width: 18px; height: 18px; color: var(--lime); }
+    .offline-art { position: relative; min-height: 390px; display: grid; place-items: center; overflow: hidden; background: radial-gradient(circle at 45% 50%,#2d7252,#153c2d 68%); }
+    .offline-art::before,.offline-art::after { content: ""; position: absolute; border: 1px solid rgba(223,242,232,.18); border-radius: 50%; width: 340px; height: 340px; }
+    .offline-art::after { width: 470px; height: 470px; }
+    .offline-orbit { position: relative; z-index: 1; width: 210px; height: 250px; border: 1px solid rgba(255,255,255,.22); border-radius: 28px; transform: rotate(8deg); background: linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.04)); backdrop-filter: blur(8px); display: grid; place-items: center; box-shadow: 0 24px 55px rgba(0,0,0,.2); }
+    .offline-orbit svg { width: 110px; height: 150px; color: #d8f3a1; }
+    .offline-tag { position: absolute; z-index: 2; background: #f4f8ef; color: #1a5038; border-radius: 13px; padding: 10px 15px; font-weight: 800; font-size: .82rem; box-shadow: 0 10px 25px rgba(0,0,0,.14); }
+    .offline-tag.tag-a { top: 70px; right: 13%; }.offline-tag.tag-b { bottom: 65px; left: 10%; }
+    .steps-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; counter-reset: install; }
+    .step { position: relative; padding: 27px; border: 1px solid var(--line); background: #fff; border-radius: 20px; counter-increment: install; }
+    .step::before { content: "0" counter(install); display: block; color: var(--green); font-size: 1.4rem; font-weight: 900; margin-bottom: 22px; }
+    .step h3 { margin: 0 0 7px; font-size: 1.08rem; }.step p { margin: 0; color: var(--muted); font-size: .93rem; }
+    .download-panel { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 35px; padding: 42px 46px; background: #e7f1e8; border: 1px solid #d9e8db; border-radius: 26px; }
+    .download-panel h2 { font-size: 2rem; margin: 0 0 8px; }.download-panel p { margin: 0; color: #607168; max-width: 620px; }
+    .download-actions { display: flex; flex-direction: column; gap: 10px; min-width: 220px; }
+    .download-actions .button { width: 100%; }
+    .data-note { margin-top: 18px; text-align: center; color: #7b8981; font-size: .85rem; }
+    .faq-list { max-width: 820px; margin: 0 auto; display: grid; gap: 10px; }
+    details { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 0 21px; }
+    summary { cursor: pointer; list-style: none; padding: 19px 0; font-weight: 800; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; color: var(--green); font-size: 1.45rem; font-weight: 500; }
+    details[open] summary::after { content: "−"; }
+    details p { margin: -3px 0 20px; color: var(--muted); font-size: .95rem; }
+    .open-source { padding: 70px 30px; text-align: center; border-radius: 28px; background: #172b22; color: #fff; }
+    .open-source h2 { margin-top: 0; }.open-source p { max-width: 650px; margin: 0 auto 24px; color: #c1d1c7; }
+    .open-source .button-secondary { background: transparent; color: #fff; border-color: rgba(255,255,255,.25); }
+    .open-source .button-secondary:hover { background: rgba(255,255,255,.08); }
+    footer { margin-top: 100px; padding: 34px 0; border-top: 1px solid var(--line); color: #78867e; font-size: .86rem; }
+    .footer-row { display: flex; justify-content: space-between; align-items: center; gap: 25px; }
+    .footer-links { display: flex; gap: 20px; flex-wrap: wrap; }.footer-links a:hover { color: var(--green); }
+    .modal-backdrop { display: none; position: fixed; inset: 0; z-index: 60; background: rgba(13,29,21,.58); padding: 20px; align-items: center; justify-content: center; }
+    .modal-backdrop.open { display: flex; }
+    .modal { width: min(500px,100%); max-height: min(90vh,700px); overflow: auto; background: #fff; border-radius: 24px; padding: 27px; box-shadow: 0 30px 90px rgba(0,0,0,.25); }
+    .modal-head { display: flex; justify-content: space-between; align-items: start; gap: 16px; }
+    .modal h2 { font-size: 1.5rem; margin: 0 0 5px; }.modal-intro { color: var(--muted); margin: 0 0 20px; font-size: .92rem; }
+    .modal-close { border: 0; background: #f0f4f0; width: 36px; height: 36px; border-radius: 11px; cursor: pointer; font-size: 1.25rem; color: #425148; }
+    .apk-option { display: block; padding: 15px; border: 1px solid var(--line); border-radius: 15px; margin-top: 10px; transition: border .15s, background .15s; }
+    .apk-option:hover { border-color: var(--green); background: #f5faf6; }
+    .apk-option strong { display: block; font-size: 1rem; }.apk-option small { display: block; color: var(--muted); margin-top: 3px; }.apk-size { float: left; color: #75847b; font-size: .82rem; direction: ltr; }
+    .recommended { display: inline-block; color: var(--green); background: #e7f4eb; border-radius: 999px; padding: 1px 8px; font-size: .7rem; margin-inline-start: 6px; }
+    :focus-visible { outline: 3px solid #85bf9d; outline-offset: 3px; }
+    @media (max-width: 900px) {
+      .hero-grid { gap: 28px; }.visual-stage { transform: scale(.92); }.feature-grid { grid-template-columns: repeat(2,1fr); }
+      .offline-copy { padding: 42px 35px; }.trust-inner { flex-wrap: wrap; justify-content: center; padding-block: 22px; }.trust-intro { width: 100%; text-align: center; }
+    }
+    @media (max-width: 700px) {
+      .container { width: min(100% - 34px,560px); }.nav-row { min-height: 68px; }.menu-toggle { display: grid; place-items: center; }
+      .nav-cta { display: none; }.nav-links { display: none; position: absolute; top: 68px; right: 0; left: 0; padding: 14px 22px 20px; background: #f8faf7; border-bottom: 1px solid var(--line); box-shadow: 0 12px 22px rgba(20,45,32,.08); flex-direction: column; align-items: stretch; gap: 0; }
+      .nav-links.open { display: flex; }.nav-links a { padding: 12px 4px; border-bottom: 1px solid var(--line); }
+      .hero { padding: 52px 0 56px; }.hero-grid { grid-template-columns: 1fr; gap: 12px; }.hero-copy { font-size: 1.04rem; }
+      h1 { font-size: clamp(2.6rem,12vw,3.8rem); letter-spacing: -1.5px; }.visual-stage { min-height: 430px; transform: scale(.82); margin: -10px -35px -30px; }
+      .float-one { right: 0; }.float-two { left: 0; }.trust-inner { gap: 18px 25px; }.trust-item { font-size: .85rem; }
+      section.content-section { padding: 72px 0; }.section-heading { margin-bottom: 32px; }.feature-grid { grid-template-columns: 1fr; }.feature-card { min-height: 0; }
+      .offline-panel { grid-template-columns: 1fr; }.offline-copy { padding: 38px 26px; }.offline-art { min-height: 290px; }.offline-orbit { transform: scale(.8) rotate(8deg); }
+      .steps-grid { grid-template-columns: 1fr; }.step { padding: 22px; }.step::before { margin-bottom: 12px; }
+      .download-panel { grid-template-columns: 1fr; padding: 30px 24px; }.download-actions { min-width: 0; }.footer-row { flex-direction: column; align-items: flex-start; }
+      footer { margin-top: 70px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+  </style>
 </head>
 <body>
-
-<header>
-  <div class="wrap">
-    <div class="logo"><img src="data:image/png;base64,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" alt="P">ocket<span class="il">IL</span></div>
-    <nav>
-      <a href="#features">מאפיינים</a>
-      <a href="#install">התקנה</a>
-      <a href="#data">חבילת הנתונים</a>
-      <a href="#sources">מקורות ורישיונות</a>
-      <a href="#contact">יצירת קשר</a>
-      <a href="https://github.com/jcool-j/PocketIL" target="_blank" rel="noopener">גיטהאב</a>
+<header class="site-header">
+  <div class="container nav-row">
+    <a class="brand" href="#top" aria-label="PocketIL — לעמוד הבית">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 19V6.8c0-.9.7-1.6 1.6-1.6H19v12.2H6.6c-.9 0-1.6.7-1.6 1.6Zm0 0c0 .9.7 1.6 1.6 1.6H19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="#c8ed75" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span>Pocket<span>IL</span></span>
+    </a>
+    <nav class="nav-links" id="main-nav" aria-label="ניווט ראשי">
+      <a href="#features">מה אפשר לעשות</a>
+      <a href="#offline">אופליין</a>
+      <a href="#install">איך מתקינים</a>
+      <a href="#faq">שאלות נפוצות</a>
+      <a href="#about">על הפרויקט</a>
     </nav>
+    <a class="nav-cta" href="#download">הורדת האפליקציה</a>
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-label="פתיחת תפריט" aria-expanded="false" aria-controls="main-nav">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
   </div>
 </header>
 
-<section class="hero" id="download">
-  <div class="wrap">
-    <div class="pill">קוד פתוח · חינם לחלוטין · בלי מעקב</div>
-    <h1>כל ישראל בכיס שלך.<br><span class="hl">100% בלי אינטרנט.</span></h1>
-    <p class="sub">PocketIL היא אפליקציית אנדרואיד חינמית בקוד פתוח: מפה מלאה של ישראל, חיפוש מיידי של עסקים, וניווט צעד אחר צעד בעברית. הכל עובד אופליין, בלי חיבור לרשת בכלל.</p>
-    <div class="ver" id="version-line"></div>
-    <div class="beta-note">🚧 PocketIL בגרסת בטא (נסיונית): ייתכנו תקלות ושינויים, ונשמח לכל דיווח או הצעה.</div>
-    <div class="btns">
-      <a class="btn btn-primary" id="app-btn" href="/download-app">
-        ⬇️ הורדת האפליקציה <small>(APK · הגרסה האחרונה)</small>
-      </a>
-      <a class="btn btn-ghost" id="data-btn" href="/download-data">
-        📦 הורדת חבילת הנתונים <small>(ZIP · העדכנית ביותר)</small>
-      </a>
-    </div>
-    <div class="gh-link">
-      <a href="https://github.com/jcool-j/PocketIL" target="_blank" rel="noopener">צפייה בקוד המקור בגיטהאב ←</a>
-    </div>
-  </div>
-</section>
+<main id="top">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow"><span class="eyebrow-dot"></span> מפה, עסקים וניווט — בלי קליטה</div>
+        <h1>ישראל בכיס.<br><em>גם בלי אינטרנט.</em></h1>
+        <p class="hero-copy">מכירים את הרגע שבו אין קליטה בדיוק כשצריך למצוא כתובת? PocketIL שומרת אצלך במכשיר מפה של ישראל, מדריך עסקים וכלי ניווט — כדי שתוכל להמשיך גם במצב טיסה.</p>
+        <div class="hero-actions">
+          <button class="button button-primary" id="app-btn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3"/></svg>
+            הורדת האפליקציה
+          </button>
+          <a class="button button-secondary" href="https://github.com/jcool-j/PocketIL" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.54v-2.1c-3.1.68-3.76-1.32-3.76-1.32-.5-1.3-1.24-1.65-1.24-1.65-1.01-.7.08-.69.08-.69 1.12.08 1.71 1.15 1.71 1.15 1 1.7 2.62 1.21 3.26.92.1-.72.39-1.21.71-1.49-2.47-.28-5.07-1.24-5.07-5.5 0-1.22.44-2.21 1.15-2.99-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.04-1.14 3.04-1.14.61 1.53.23 2.67.12 2.95.71.78 1.14 1.77 1.14 2.99 0 4.27-2.6 5.21-5.08 5.49.4.35.76 1.02.76 2.06v3.13c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg>
+            קוד המקור
+          </a>
+        </div>
+        <div class="hero-meta">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg> חינמית וקוד פתוח</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M10 17h4"/></svg> לאנדרואיד</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"/><circle cx="12" cy="12" r="4"/></svg> עובדת אופליין</span>
+        </div>
+        <div class="hero-meta" id="version-line" aria-live="polite"></div>
+      </div>
 
-<div class="wrap">
-
-  <div class="stats">
-    <div class="strip">
-      <div class="stat"><div class="num">269,052</div><div class="lbl">מקומות בישראל</div></div>
-      <div class="stat"><div class="num">85%</div><div class="lbl">מהם עם מספר טלפון</div></div>
-      <div class="stat"><div class="num">122,643</div><div class="lbl">מקומות עם אתר</div></div>
-      <div class="stat"><div class="num">3</div><div class="lbl">קבצי נתונים, הורדה אחת</div></div>
-    </div>
-  </div>
-
-  <section id="features">
-    <h2>מה האפליקציה עושה</h2>
-    <p class="lead">המפה, העסקים והניווט יושבים על המכשיר שלך. בלי שרתים, בלי מעקב, ובלי תלות בקליטה.</p>
-    <div class="grid">
-      <div class="card"><div class="ic">🗺️</div><h3>מפה אופליין מלאה</h3><p>כבישים, בניינים, שמות רחובות ופארקים מ-OpenStreetMap, באריחי וקטור קלים שיושבים במכשיר. עובד גם במצב טיסה.</p></div>
-      <div class="card"><div class="ic">🔍</div><h3>חיפוש עסקים מיידי</h3><p>חיפוש טקסט מיידי, וחיפוש "קרוב אליי" שממוין לפי ה-GPS שלך. מספרי טלפון ואתרים זמינים בלחיצה.</p></div>
-      <div class="card"><div class="ic">🧭</div><h3>ניווט בעברית</h3><p>הוראות נסיעה צעד אחר צעד בעברית (GraphHopper), מחושבות על המכשיר עצמו. המיקום שלך לא נשלח לאף אחד.</p></div>
-      <div class="card"><div class="ic">🔄</div><h3>עדכוני נתונים שוטפים</h3><p>צנרת אוטומטית בונה את הנתונים מחדש מדי חודש. האפליקציה בודקת ומודיעה כשיש עדכון, וההורדה תמיד בשליטתך.</p></div>
-      <div class="card"><div class="ic">🔓</div><h3>קוד פתוח</h3><p>קוד המקור פתוח תחת GPL-3.0, והנתונים מגיעים ממקורות פתוחים. אפשר לבדוק כל שורה ולתרום.</p></div>
-      <div class="card"><div class="ic">🔒</div><h3>פרטיות מלאה</h3><p>כל החיפושים והניווט מתבצעים מקומית על המכשיר. האפליקציה לא שולחת דבר לאף שרת.</p></div>
-    </div>
-  </section>
-
-  <section id="install">
-    <h2>איך מתחילים</h2>
-    <p class="lead">שלוש דקות, וכל ישראל אצלך במכשיר.</p>
-    <ol class="steps">
-      <li><h3>מורידים את האפליקציה</h3><p>לוחצים על כפתור ההורדה למעלה ומקבלים את קובץ ה-APK העדכני ביותר.</p></li>
-      <li><h3>מתקינים</h3><p>פותחים את הקובץ במכשיר. אנדרואיד עשוי לבקש אישור להתקנה ממקור חיצוני.</p></li>
-      <li><h3>מורידים את חבילת הנתונים</h3><p>בהפעלה הראשונה האפליקציה תציע להוריד את הנתונים (כ-204MB, מומלץ ב-Wi-Fi).</p></li>
-      <li><h3>זהו, הכל אופליין</h3><p>המפה, החיפוש והניווט עובדים לחלוטין בלי אינטרנט.</p></li>
-    </ol>
-  </section>
-
-  <section id="data">
-    <h2>חבילת הנתונים</h2>
-    <p class="lead">כל ישראל בקובץ zip אחד (כ-204MB) שהאפליקציה מורידה ומאמתת בעצמה. אפשר גם להוריד ידנית מגיטהאב.</p>
-    <div class="table-scroll">
-    <table>
-      <tr><th>קובץ</th><th>פורמט</th><th>גודל</th><th>תפקיד</th></tr>
-      <tr><td><code>israel_map.pmtiles</code></td><td class="mut">PMTiles (וקטור)</td><td class="mut">כ-95MB</td><td class="mut">ציור המפה: כבישים, בניינים, שמות רחובות, פארקים</td></tr>
-      <tr><td><code>israel_directory.db</code></td><td class="mut">SQLite (FTS5)</td><td class="mut">כ-89MB</td><td class="mut">עסקים, כתובות וטלפונים: חיפוש טקסט מיידי וחיפוש לפי קרבה</td></tr>
-      <tr><td><code>israel_routing.zip</code></td><td class="mut">גרף GraphHopper 9.1</td><td class="mut">כ-77MB</td><td class="mut">ניווט אופליין צעד אחר צעד עם הוראות בעברית</td></tr>
-    </table>
-    </div>
-    <p class="table-note">חבילת ה-zip מכילה את שלושת הקבצים ביחד, בדחיסה.</p>
-  </section>
-
-  <section id="sources" class="sources">
-    <h2>מקורות נתונים ורישיונות</h2>
-    <p class="lead">האפליקציה בנויה על נתונים פתוחים, וקרדיט מלא ניתן לכל מקור גם במסך "אודות" באפליקציה.</p>
-    <div class="src-grid">
-      <div class="card"><h3>OpenStreetMap</h3><p>מפה, כבישים ונקודות עניין.<br>רישיון ODbL, © OpenStreetMap contributors</p></div>
-      <div class="card"><h3>Overture Maps</h3><p>עסקים, טלפונים ואתרים.<br>רישיון CDLA-Permissive 2.0</p></div>
-      <div class="card"><h3>data.gov.il</h3><p>מאגרים ממשלתיים רשמיים, טבלאות ערים ורחובות.<br>רישיון ממשלתי פתוח</p></div>
-      <div class="card"><h3>AllThePlaces</h3><p>שעות פתיחה של סניפי רשתות.<br>רישיון CC0</p></div>
-    </div>
-  </section>
-
-  <section id="github">
-    <div class="star">
-      <h2>הפרויקט פתוח לכולם</h2>
-      <p>הקוד, הצנרת שבונה את הנתונים והאפליקציה עצמה פתוחים בגיטהאב. אם PocketIL עזרה לך, נשמח מאוד לכוכב בפרויקט: זה עוזר לאחרים למצוא אותו, ומראה ששווה להמשיך לפתח. מצאת באג או שיש לך רעיון? אפשר לפתוח issue בכל רגע.</p>
-      <div class="btns">
-        <a class="btn btn-star" href="https://github.com/jcool-j/PocketIL" target="_blank" rel="noopener">⭐ לתת כוכב בגיטהאב</a>
-        <a class="btn btn-outline-light" href="https://github.com/jcool-j/PocketIL/issues" target="_blank" rel="noopener">דיווח על בעיה או הצעה לשיפור</a>
+      <div class="visual-stage" aria-label="המחשה של ממשק מפה וחיפוש באפליקציה">
+        <div class="visual-glow"></div>
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="phone-top"><div class="phone-notch"></div></div>
+            <div class="app-topbar"><strong>PocketIL</strong><small>מפת ישראל</small></div>
+            <div class="map-area">
+              <div class="map-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>חיפוש מקום או עסק...</div>
+              <span class="map-label one">רמת גן</span><span class="map-label two">גבעתיים</span><span class="map-label three">תל אביב</span>
+              <span class="map-pin pin-a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+              <span class="map-pin pin-b"></span>
+              <div class="map-bottom"><strong>המסלול שלך מוכן</strong><span>ניווט אופליין · הוראות בעברית</span><div class="route-line"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="float-card float-one"><span class="float-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span><strong>מוצאים מקום</strong><small>גם בלי חיבור לרשת</small></span></div>
+        <div class="float-card float-two"><span class="float-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span><span><strong>כל ישראל במכשיר</strong><small>מפה ונתונים מקומיים</small></span></div>
       </div>
     </div>
   </section>
 
-  <section id="contact">
-    <h2>יצירת קשר</h2>
-    <p class="lead">שאלות, בעיות, הצעות לשיפור, או סתם לספר שהאפליקציה עזרה:</p>
-    <div class="grid">
-      <div class="card"><div class="ic">💬</div><h3>מתמחים טופ</h3><p>אפשר לפנות אליי ישירות בפרופיל שלי בפורום מתמחים טופ, שם גם מתפרסמים עדכונים על הפרויקט.</p><p style="margin-top:10px"><a href="https://mitmachim.top/user/הבריסקער-רב" target="_blank" rel="noopener">הפרופיל שלי במתמחים טופ ←</a></p></div>
-      <div class="card"><div class="ic">🐛</div><h3>גיטהאב Issues</h3><p>נתקלת בבעיה או שיש לך הצעה לשיפור? פתח issue בפרויקט, זו הדרך הכי מהירה לטפל בזה.</p><p style="margin-top:10px"><a href="https://github.com/jcool-j/PocketIL/issues" target="_blank" rel="noopener">פתיחת issue בגיטהאב ←</a></p></div>
+  <div class="trust-strip">
+    <div class="container trust-inner">
+      <span class="trust-intro">נבנתה סביב שלושה דברים פשוטים:</span>
+      <span class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 7 9-4 9 4-9 4-9-4Zm0 5 9 4 9-4M3 17l9 4 9-4"/></svg> נתונים על המכשיר</span>
+      <span class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg> פרטיות כברירת מחדל</span>
+      <span class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18m9-9H3"/><circle cx="12" cy="12" r="9"/></svg> קוד פתוח</span>
+    </div>
+  </div>
+
+  <section class="content-section" id="features">
+    <div class="container">
+      <div class="section-heading">
+        <span class="section-kicker">כל מה שצריך, במקום אחד</span>
+        <h2>לא רק מפה. כלי שימושי לדרך.</h2>
+        <p>חיפוש, פרטים וניווט — בלי לעבור בין כמה אפליקציות ובלי להיות תלויים בקליטה.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card"><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Z"/><path d="M9 3v15m6-12v15"/></svg></div><h3>מפת ישראל אופליין</h3><p>כבישים, בניינים, שמות רחובות ופארקים — זמינים במכשיר גם כשאין רשת.</p></article>
+        <article class="feature-card"><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></div><h3>חיפוש עסקים ומקומות</h3><p>חיפוש טקסט מהיר, איתור מקומות קרובים ופרטי קשר כמו טלפון ואתר כשיש נתונים.</p></article>
+        <article class="feature-card"><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 11 18-8-8 18-2-8-8-2Z"/></svg></div><h3>ניווט צעד אחר צעד</h3><p>חישוב מסלול והוראות נסיעה בעברית על בסיס נתוני המפה המקומיים.</p></article>
+        <article class="feature-card"><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9A7 7 0 0 1 18 6l2 6M4 12l2 6a7 7 0 0 0 12.4-3"/></svg></div><h3>נתונים שמתעדכנים</h3><p>חבילת נתונים חדשה נבנית באופן תקופתי. אפשר להוריד עדכון כשזמין, בשליטתך.</p></article>
+        <article class="feature-card"><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>פרטיות מקומית</h3><p>החיפוש והניווט מתבצעים במכשיר. המיקום שלך אינו נדרש להישלח לשרת לצורך חישוב המסלול.</p></article>
+        <article class="feature-card"><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3"/><path d="M14 3h7v7M21 3l-9 9"/><path d="M7 8h5"/></svg></div><h3>קוד פתוח</h3><p>קוד האפליקציה זמין לצפייה ולתרומה תחת רישיון GPL-3.0. אין צורך לסמוך על הבטחות בלבד.</p></article>
+      </div>
     </div>
   </section>
 
-</div>
+  <section class="content-section" id="offline" style="padding-top:0">
+    <div class="container">
+      <div class="offline-panel">
+        <div class="offline-copy">
+          <span class="section-kicker">היתרון המרכזי</span>
+          <h2>אין קליטה? ממשיכים כרגיל.</h2>
+          <p>אחרי התקנת האפליקציה והורדת חבילת הנתונים, המפה, חיפוש המקומות וחישוב המסלולים זמינים מקומית. האינטרנט נדרש להורדת האפליקציה והעדכונים — לא לשימוש השוטף בתכונות האופליין.</p>
+          <div class="offline-points">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg> מתכוננים מראש עם הורדת הנתונים</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg> מחפשים ומנווטים גם במצב טיסה</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg> אין צורך בחשבון משתמש</span>
+          </div>
+        </div>
+        <div class="offline-art" aria-hidden="true">
+          <span class="offline-tag tag-a">מצב לא מקוון</span>
+          <div class="offline-orbit"><svg viewBox="0 0 100 140" fill="none"><path d="M50 5 18 20v40c0 31 20 52 32 65 12-13 32-34 32-65V20L50 5Z" stroke="currentColor" stroke-width="2.5"/><path d="m34 69 11 11 23-25" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 18 2 12m90 0-6 6M8 111l-6 6m90 0-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+          <span class="offline-tag tag-b">המידע נשאר אצלך</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-section" id="install">
+    <div class="container">
+      <div class="section-heading">
+        <span class="section-kicker">מתחילים בכמה צעדים</span>
+        <h2>מתקינים פעם אחת. משתמשים גם בלי רשת.</h2>
+        <p>כדאי לבצע את ההתקנה ואת הורדת הנתונים כשיש חיבור Wi-Fi יציב.</p>
+      </div>
+      <div class="steps-grid">
+        <article class="step"><h3>מורידים את קובץ ההתקנה</h3><p>בוחרים את גרסת ה־APK המתאימה למכשיר ומורידים אותה.</p></article>
+        <article class="step"><h3>מתקינים את האפליקציה</h3><p>פותחים את הקובץ ומאשרים לאנדרואיד התקנה ממקור זה, אם תתבקש הרשאה.</p></article>
+        <article class="step"><h3>מורידים את חבילת הנתונים</h3><p>מורידים את החבילה מתוך האפליקציה או מקישור ההורדה. לאחר מכן אפשר לצאת לדרך.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-section" id="download" style="padding-top:0">
+    <div class="container">
+      <div class="download-panel">
+        <div>
+          <span class="section-kicker">מוכנים לצאת לדרך?</span>
+          <h2>PocketIL מחכה לך.</h2>
+          <p>האפליקציה וחבילת הנתונים זמינות להורדה ללא תשלום. פרטי הגרסה וגודל החבילה נטענים ישירות מ־GitHub.</p>
+        </div>
+        <div class="download-actions">
+          <button class="button button-primary" id="app-btn-secondary" type="button">הורדת האפליקציה</button>
+          <a class="button button-secondary" id="data-btn" href="/download-data">הורדת חבילת הנתונים</a>
+        </div>
+      </div>
+      <p class="data-note" id="data-version" aria-live="polite">בודק את פרטי הגרסה וחבילת הנתונים…</p>
+    </div>
+  </section>
+
+  <section class="content-section" id="faq">
+    <div class="container">
+      <div class="section-heading">
+        <span class="section-kicker">לפני שמתקינים</span>
+        <h2>שאלות נפוצות</h2>
+        <p>כמה תשובות קצרות שיעזרו להבין איך PocketIL עובדת.</p>
+      </div>
+      <div class="faq-list">
+        <details><summary>האם האפליקציה באמת עובדת בלי אינטרנט?</summary><p>כן, לאחר שהאפליקציה וחבילת הנתונים הותקנו במכשיר. הורדת האפליקציה, הורדת חבילת הנתונים ועדכונים דורשים חיבור לאינטרנט. גם קבלת מיקום GPS אינה דורשת חיבור לרשת, אך תלויה בקליטת לוויינים ובתנאי הסביבה.</p></details>
+        <details><summary>האם צריך לפתוח חשבון או להירשם?</summary><p>לא. השימוש באפליקציה אינו דורש יצירת חשבון.</p></details>
+        <details><summary>כמה מקום צריך לפנות במכשיר?</summary><p>חבילת הנתונים כוללת מפה, מסד נתוני מקומות ונתוני ניתוב. הגודל המדויק של קובץ ההורדה מוצג ליד פרטי הגרסה כשהאתר מצליח לקבל אותם מ־GitHub; כדאי להשאיר מקום נוסף לחילוץ ולאחסון במכשיר.</p></details>
+        <details><summary>איך מקבלים עדכונים?</summary><p>האפליקציה יכולה להודיע כשיש חבילת נתונים חדשה. אפשר גם להוריד ידנית את החבילה העדכנית דרך הקישור באתר.</p></details>
+        <details><summary>האם PocketIL מחליפה אפליקציית ניווט מסחרית?</summary><p>PocketIL מספקת מפה, חיפוש וניווט אופליין בישראל. היא עדיין בגרסת בטא, ולכן ייתכנו פערים בנתונים או בתכונות לעומת שירותי ניווט ותיקים. מומלץ לבדוק מסלול חשוב מראש.</p></details>
+        <details><summary>מאיפה מגיעים הנתונים?</summary><p>נתוני המפה מבוססים בין היתר על OpenStreetMap, ונתוני מקומות מגיעים ממקורות פתוחים נוספים. פירוט המקורות והרישיונות מופיע בקוד הפרויקט ובמסך אודות באפליקציה.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-section" id="about" style="padding-top:0">
+    <div class="container">
+      <div class="open-source">
+        <span class="section-kicker">פתוח, שקוף, קהילתי</span>
+        <h2>PocketIL הוא פרויקט קוד פתוח.</h2>
+        <p>אפשר לעיין בקוד, לדווח על תקלות, להציע שיפורים ולעקוב אחרי הפיתוח. הפרויקט מבוסס על מקורות מידע פתוחים, וכל תרומה או דיווח עוזרים לשפר אותו.</p>
+        <div class="hero-actions" style="justify-content:center">
+          <a class="button button-primary" href="https://github.com/jcool-j/PocketIL" target="_blank" rel="noopener">לצפייה בפרויקט ב־GitHub</a>
+          <a class="button button-secondary" href="https://github.com/jcool-j/PocketIL/issues" target="_blank" rel="noopener">דיווח על תקלה</a>
+          <a class="button button-secondary" href="https://mitmachim.top/user/הבריסקער-רב" target="_blank" rel="noopener">יצירת קשר בפורום</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
 
 <footer>
-  <div class="wrap">
-    <p>PocketIL | מפות אופליין ומדריך עסקים של ישראל · קוד פתוח GPL-3.0</p>
-    <p>© OpenStreetMap contributors · Overture Maps Foundation · data.gov.il · AllThePlaces</p>
-    <p><a href="https://github.com/jcool-j/PocketIL" target="_blank" rel="noopener">github.com/jcool-j/PocketIL</a></p>
+  <div class="container footer-row">
+    <div><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 19V6.8c0-.9.7-1.6 1.6-1.6H19v12.2H6.6c-.9 0-1.6.7-1.6 1.6Zm0 0c0 .9.7 1.6 1.6 1.6H19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="#c8ed75" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Pocket<span>IL</span></span></a><div style="margin-top:8px">מפות אופליין ומדריך עסקים של ישראל · GPL-3.0</div></div>
+    <div class="footer-links"><a href="https://github.com/jcool-j/PocketIL" target="_blank" rel="noopener">קוד המקור</a><a href="https://github.com/jcool-j/PocketIL/issues" target="_blank" rel="noopener">דיווח על בעיה</a><a href="#faq">שאלות נפוצות</a></div>
   </div>
+  <div class="container" style="margin-top:18px">נתוני מפה: © OpenStreetMap contributors · מקורות נוספים מפורטים בפרויקט.</div>
 </footer>
 
-
-<div class="apk-modal" id="apk-modal" role="dialog" aria-modal="true" aria-labelledby="apk-title">
-  <div class="apk-box">
-    <h3 id="apk-title">איזו גרסה להוריד?</h3>
-    <p class="lead">לא בטוחים? רוב המכשירים החדשים הם 64 סיביות. אם משהו לא מתאים, אפשר להוריד את הגרסה האוניברסלית.</p>
-    <a class="apk-opt" href="/download-app?abi=arm64" data-abi="arm64-v8a"><b>arm64 (64 סיביות)</b><span class="rec">מומלץ</span><span class="sz"></span><span class="d">מתאימה לרוב המכשירים החדשים (בערך מ-2017 ואילך). קובץ קטן יחסית.</span></a>
-    <a class="apk-opt" href="/download-app?abi=arm32" data-abi="armeabi-v7a"><b>32 סיביות (armeabi-v7a)</b><span class="sz"></span><span class="d">למכשירים ישנים עם מעבד 32 סיביות. הקובץ הקטן ביותר.</span></a>
-    <a class="apk-opt" href="/download-app?abi=universal" data-abi="universal"><b>אוניברסלית (universal)</b><span class="sz"></span><span class="d">מתאימה לכולם, אבל קובץ ההתקנה גדול יותר.</span></a>
-    <button type="button" class="apk-close" id="apk-close">סגירה</button>
+<div class="modal-backdrop" id="apk-modal" role="dialog" aria-modal="true" aria-labelledby="apk-title" aria-describedby="apk-description">
+  <div class="modal">
+    <div class="modal-head"><div><h2 id="apk-title">בחירת גרסת התקנה</h2></div><button class="modal-close" id="apk-close" type="button" aria-label="סגירה">×</button></div>
+    <p class="modal-intro" id="apk-description">רוב מכשירי האנדרואיד החדשים משתמשים ב־64 סיביות. אם אינך בטוח, אפשר לבחור בגרסה האוניברסלית.</p>
+    <a class="apk-option" href="/download-app?abi=arm64" data-abi="arm64-v8a"><span class="apk-size"></span><strong>ARM64 — ‏64 סיביות <span class="recommended">מומלץ לרוב המכשירים</span></strong><small>מתאימה לרוב מכשירי האנדרואיד החדשים.</small></a>
+    <a class="apk-option" href="/download-app?abi=arm32" data-abi="armeabi-v7a"><span class="apk-size"></span><strong>ARM32 — ‏32 סיביות</strong><small>למכשירים ישנים עם מערכת 32 סיביות.</small></a>
+    <a class="apk-option" href="/download-app?abi=universal" data-abi="universal"><span class="apk-size"></span><strong>גרסה אוניברסלית</strong><small>מתאימה למגוון רחב של מכשירים, אך לרוב גדולה יותר.</small></a>
   </div>
 </div>
 
 <script>
-(function(){
-  var dataBtn = document.getElementById('data-btn');
-  var verLine = document.getElementById('version-line');
+(function () {
+  'use strict';
   var modal = document.getElementById('apk-modal');
-  document.getElementById('app-btn').addEventListener('click', function(e){
-    e.preventDefault(); modal.classList.add('open');
-  });
-  document.getElementById('apk-close').addEventListener('click', function(){ modal.classList.remove('open'); });
-  modal.addEventListener('click', function(e){ if(e.target === modal) modal.classList.remove('open'); });
-  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') modal.classList.remove('open'); });
-  function fillSizes(app){
-    var map = {'arm64-v8a':'app-arm64-v8a-release.apk','armeabi-v7a':'app-armeabi-v7a-release.apk','universal':'app-universal-release.apk'};
-    (app.assets || []).forEach(function(a){
-      Object.keys(map).forEach(function(k){
-        if(a.name === map[k]){
-          var el = modal.querySelector('[data-abi="'+k+'"] .sz');
-          if(el) el.textContent = (a.size/1048576).toFixed(0) + ' MB';
-        }
-      });
-    });
-  }
+  var closeButton = document.getElementById('apk-close');
+  var menuButton = document.getElementById('menu-toggle');
+  var nav = document.getElementById('main-nav');
+  var lastFocus = null;
 
-  fetch('https://api.github.com/repos/jcool-j/PocketIL/releases')
-    .then(function(r){ return r.json(); })
-    .then(function(rels){
-      if(!Array.isArray(rels)) return;
-      var app = null, data = null;
-      rels.forEach(function(r){
-        if(r.tag_name === 'app-latest' && !app) app = r;
-        if(/^data-/.test(r.tag_name) && !data) data = r;
+  function openModal() {
+    lastFocus = document.activeElement;
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    closeButton.focus();
+  }
+  function closeModal() {
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+    if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+  }
+  document.getElementById('app-btn').addEventListener('click', openModal);
+  document.getElementById('app-btn-secondary').addEventListener('click', openModal);
+  closeButton.addEventListener('click', closeModal);
+  modal.addEventListener('click', function (event) { if (event.target === modal) closeModal(); });
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && modal.classList.contains('open')) closeModal();
+    if (event.key === 'Tab' && modal.classList.contains('open')) {
+      var focusable = modal.querySelectorAll('a[href], button:not([disabled])');
+      var first = focusable[0], last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    }
+  });
+  menuButton.addEventListener('click', function () {
+    var expanded = menuButton.getAttribute('aria-expanded') === 'true';
+    menuButton.setAttribute('aria-expanded', String(!expanded));
+    menuButton.setAttribute('aria-label', expanded ? 'פתיחת תפריט' : 'סגירת תפריט');
+    nav.classList.toggle('open', !expanded);
+  });
+  nav.querySelectorAll('a').forEach(function (link) {
+    link.addEventListener('click', function () {
+      nav.classList.remove('open');
+      menuButton.setAttribute('aria-expanded', 'false');
+      menuButton.setAttribute('aria-label', 'פתיחת תפריט');
+    });
+  });
+
+  function formatSize(bytes) {
+    if (!bytes || !isFinite(bytes)) return '';
+    return (bytes / 1048576).toFixed(1) + ' MB';
+  }
+  fetch('https://api.github.com/repos/jcool-j/PocketIL/releases?per_page=20', {
+    headers: { 'Accept': 'application/vnd.github+json' }
+  }).then(function (response) {
+    if (!response.ok) throw new Error('GitHub release lookup failed');
+    return response.json();
+  }).then(function (releases) {
+    if (!Array.isArray(releases)) throw new Error('Unexpected GitHub response');
+    var app = releases.find(function (release) { return release.tag_name === 'app-latest'; });
+    var data = releases.find(function (release) { return /^data-/.test(release.tag_name); });
+    var appSizes = {
+      'arm64-v8a': 'app-arm64-v8a-release.apk',
+      'armeabi-v7a': 'app-armeabi-v7a-release.apk',
+      'universal': 'app-universal-release.apk'
+    };
+    if (app) {
+      Object.keys(appSizes).forEach(function (abi) {
+        var asset = (app.assets || []).find(function (item) { return item.name === appSizes[abi]; });
+        var target = modal.querySelector('[data-abi="' + abi + '"] .apk-size');
+        if (target && asset) target.textContent = formatSize(asset.size);
       });
-      var parts = [];
-      if(app){
-        fillSizes(app);
-        var m = /versionName=([0-9.]+)/.exec(app.body || '');
-        var name = m ? m[1] : ((app.name || '').trim() || 'גרסה אחרונה');
-        parts.push('גרסת אפליקציה: ' + name);
-      }
-      if(data){
-        var zip = null;
-        (data.assets || []).forEach(function(a){ if(/data_pack.*\.zip$/.test(a.name)) zip = a; });
-        if(zip){
-          parts.push('חבילת נתונים: ' + data.tag_name.replace('data-','') + ' (' + Math.round(zip.size/1048576) + 'MB)');
-        }
-      }
-      if(parts.length) verLine.textContent = parts.join(' · ');
-    })
-    .catch(function(){});
+    }
+    var parts = [];
+    if (app) {
+      var version = /versionName=([0-9.]+)/.exec(app.body || '');
+      parts.push('גרסת אפליקציה ' + (version ? version[1] : (app.name || app.tag_name)));
+    }
+    if (data) {
+      var zip = (data.assets || []).find(function (asset) { return /data_pack.*\.zip$/.test(asset.name); });
+      if (zip) parts.push('נתונים ' + data.tag_name.replace(/^data-/, '') + ' · ' + formatSize(zip.size));
+    }
+    if (parts.length) {
+      document.getElementById('version-line').textContent = parts.join('  ·  ');
+      document.getElementById('data-version').textContent = parts.join('  ·  ') + ' · המידע נשלף מ־GitHub';
+    } else {
+      document.getElementById('data-version').textContent = 'פרטי הגרסה לא זמינים כרגע. אפשר להמשיך לעמודי ההורדות ב־GitHub.';
+    }
+  }).catch(function () {
+    document.getElementById('version-line').textContent = 'גרסה ונתונים מתעדכנים דרך GitHub';
+    document.getElementById('data-version').textContent = 'לא ניתן לטעון כרגע את פרטי הגרסה. קישורי ההורדה עדיין זמינים.';
+  });
 })();
 </script>
-
 </body>
 </html>
