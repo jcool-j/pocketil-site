@@ -192,6 +192,9 @@
     .release-note strong { display: block; color: #705619; margin-bottom: 4px; }
     .release-modal-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
     .release-modal-actions .button { flex: 1 1 180px; }
+    .download-actions { display: flex; flex-direction: column; gap: 10px; }
+    .whats-new-download-trigger { background: #e8f3eb; color: var(--green); border-color: #d5e9db; box-shadow: none; }
+    .whats-new-download-trigger:hover { background: #dff0e4; transform: translateY(-1px); }
     .release-footnote { color: var(--muted); font-size: .8rem; margin: 14px 0 0; }
     :focus-visible { outline: 3px solid #85bf9d; outline-offset: 3px; }
     @media (max-width: 900px) {
@@ -368,6 +371,7 @@
           <p>האפליקציה וחבילת הנתונים זמינות להורדה ללא תשלום. פרטי הגרסה וגודל החבילה נטענים ישירות מ־GitHub.</p>
         </div>
         <div class="download-actions">
+          <button class="button button-secondary whats-new-download-trigger" type="button" data-open-whats-new>מה חדש בגרסה האחרונה?</button>
           <a class="button button-primary" id="app-btn-secondary" href="/download-app">הורדת האפליקציה</a>
           <a class="button button-secondary" id="data-btn" href="/download-data">הורדת חבילת הנתונים</a>
         </div>
@@ -467,7 +471,7 @@
       <p>חיפוש כתובת שממרכז את המפה גם בלי לבחור עסק, וכפתור „חפש באזור הזה”, אינם חלק מגרסה 0.6.0.</p>
     </div>
     <div class="release-modal-actions">
-      <a class="button button-primary" href="#download">הורדת גרסה 0.6.0</a>
+      <a class="button button-primary" href="#download" data-close-whats-new>למעבר להורדת האפליקציה</a>
       <a class="button button-secondary" href="https://mitmachim.top/post/1307006" target="_blank" rel="noopener">לקריאה בפורום</a>
     </div>
     <p class="release-footnote">חבילת הנתונים מתעדכנת בנפרד מהאפליקציה. הגרסה העדכנית של האפליקציה ופרטי ההורדה מופיעים ב־GitHub.</p>
@@ -510,6 +514,9 @@
   document.getElementById('whats-new-trigger').addEventListener('click', openWhatsNew);
   document.querySelectorAll('[data-open-whats-new]').forEach(function (link) {
     link.addEventListener('click', function (event) { event.preventDefault(); openWhatsNew(); });
+  });
+  document.querySelectorAll('[data-close-whats-new]').forEach(function (link) {
+    link.addEventListener('click', closeWhatsNew);
   });
   whatsNewClose.addEventListener('click', closeWhatsNew);
   whatsNewModal.addEventListener('click', function (event) { if (event.target === whatsNewModal) closeWhatsNew(); });
