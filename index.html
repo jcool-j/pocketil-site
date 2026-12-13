@@ -49,6 +49,9 @@
     .nav-links a { color: #53635b; font-size: .94rem; font-weight: 600; transition: color .2s; }
     .nav-links a:hover { color: var(--green); }
     .nav-cta, .button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; border-radius: 14px; padding: 12px 20px; font-weight: 800; transition: transform .18s, box-shadow .18s, background .18s; cursor: pointer; border: 1px solid transparent; }
+    .nav-cta.whats-new-trigger { background: #e8f3eb; color: var(--green); border-color: #d5e9db; box-shadow: none; white-space: nowrap; }
+    .nav-cta.whats-new-trigger:hover { background: #dff0e4; transform: translateY(-1px); }
+    .whats-new-mobile { display: none; }
     .nav-cta, .button-primary { background: var(--green); color: #fff; box-shadow: 0 8px 20px rgba(23,107,74,.17); }
     .nav-cta:hover, .button-primary:hover { background: var(--green-dark); transform: translateY(-2px); box-shadow: 0 12px 24px rgba(23,107,74,.22); }
     .menu-toggle { display: none; margin-inline-start: auto; border: 1px solid var(--line); background: #fff; width: 44px; height: 44px; border-radius: 13px; color: var(--ink); cursor: pointer; }
@@ -178,6 +181,21 @@
     .apk-option:hover { border-color: var(--green); background: #f5faf6; }
     .apk-option strong { display: block; font-size: 1rem; }.apk-option small { display: block; color: var(--muted); margin-top: 3px; }.apk-size { float: left; color: #75847b; font-size: .82rem; direction: ltr; }
     .recommended { display: inline-block; color: var(--green); background: #e7f4eb; border-radius: 999px; padding: 1px 8px; font-size: .7rem; margin-inline-start: 6px; }
+    .whats-new-modal { width: min(590px,100%); }
+    .whats-new-modal .modal-head { align-items: center; }
+    .whats-new-modal h2 { margin-top: 5px; }
+    .release-feature { display: flex; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+    .release-feature-icon { flex: 0 0 38px; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 12px; background: #e8f3eb; color: var(--green); font-size: 1.25rem; font-weight: 900; }
+    .release-feature strong { display: block; margin: 0 0 4px; }
+    .release-feature p,.release-note p { margin: 0; color: var(--muted); font-size: .9rem; line-height: 1.7; }
+    .release-note { margin-top: 17px; padding: 14px 16px; border-radius: 14px; background: #fbf3dc; border: 1px solid #ecd9a3; }
+    .release-note strong { display: block; color: #705619; margin-bottom: 4px; }
+    .release-modal-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+    .release-modal-actions .button { flex: 1 1 180px; }
+    .download-actions { display: flex; flex-direction: column; gap: 10px; }
+    .whats-new-download-trigger { background: #e8f3eb; color: var(--green); border-color: #d5e9db; box-shadow: none; }
+    .whats-new-download-trigger:hover { background: #dff0e4; transform: translateY(-1px); }
+    .release-footnote { color: var(--muted); font-size: .8rem; margin: 14px 0 0; }
     :focus-visible { outline: 3px solid #85bf9d; outline-offset: 3px; }
     @media (max-width: 900px) {
       .hero-grid { gap: 28px; }.visual-stage { transform: scale(.92); }.feature-grid { grid-template-columns: repeat(2,1fr); }
@@ -187,6 +205,7 @@
       .container { width: min(100% - 34px,560px); }.nav-row { min-height: 68px; }.menu-toggle { display: grid; place-items: center; }
       .nav-cta { display: none; }.nav-links { display: none; position: absolute; top: 68px; right: 0; left: 0; padding: 14px 22px 20px; background: #f8faf7; border-bottom: 1px solid var(--line); box-shadow: 0 12px 22px rgba(20,45,32,.08); flex-direction: column; align-items: stretch; gap: 0; }
       .nav-links.open { display: flex; }.nav-links a { padding: 12px 4px; border-bottom: 1px solid var(--line); }
+      .nav-links.open .whats-new-mobile { display: block; }
       .hero { padding: 52px 0 56px; }.hero-grid { grid-template-columns: 1fr; gap: 12px; }.hero-copy { font-size: 1.04rem; }
       .stats-inner { grid-template-columns: repeat(2,1fr); gap: 22px 12px; }
       h1 { font-size: clamp(2.6rem,12vw,3.8rem); letter-spacing: -1.5px; }.visual-stage { min-height: 430px; transform: scale(.82); margin: -10px -35px -30px; }
@@ -213,7 +232,9 @@
       <a href="#install">איך מתקינים</a>
       <a href="#faq">שאלות נפוצות</a>
       <a href="#about">על הפרויקט</a>
+      <a href="#whats-new" class="whats-new-mobile" data-open-whats-new>מה חדש ב־0.6.0?</a>
     </nav>
+    <button class="nav-cta whats-new-trigger" id="whats-new-trigger" type="button">מה חדש ב־0.6.0?</button>
     <a class="nav-cta" href="#download">הורדת האפליקציה</a>
     <button class="menu-toggle" id="menu-toggle" type="button" aria-label="פתיחת תפריט" aria-expanded="false" aria-controls="main-nav">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -350,6 +371,7 @@
           <p>האפליקציה וחבילת הנתונים זמינות להורדה ללא תשלום. פרטי הגרסה וגודל החבילה נטענים ישירות מ־GitHub.</p>
         </div>
         <div class="download-actions">
+          <button class="button button-secondary whats-new-download-trigger" type="button" data-open-whats-new>מה חדש בגרסה האחרונה?</button>
           <a class="button button-primary" id="app-btn-secondary" href="/download-app">הורדת האפליקציה</a>
           <a class="button button-secondary" id="data-btn" href="/download-data">הורדת חבילת הנתונים</a>
         </div>
@@ -425,6 +447,37 @@
   <div class="container" style="margin-top:10px">האפליקציה פותחה באהבה עבור קהילת <a href="https://mitmachim.top" target="_blank" rel="noopener" style="text-decoration: underline;">מתמחים טופ</a> על ידי <a href="https://mitmachim.top/user/הבריסקער-רב" target="_blank" rel="noopener" style="text-decoration: underline;">@הבריסקער-רב</a>.</div>
 </footer>
 
+<div class="modal-backdrop" id="whats-new-modal" role="dialog" aria-modal="true" aria-labelledby="whats-new-title" aria-describedby="whats-new-description">
+  <div class="modal whats-new-modal">
+    <div class="modal-head">
+      <div><span class="section-kicker">עדכון אפליקציה</span><h2 id="whats-new-title">מה חדש ב־PocketIL 0.6.0?</h2></div>
+      <button class="modal-close" id="whats-new-close" type="button" aria-label="סגירה">×</button>
+    </div>
+    <p class="modal-intro" id="whats-new-description">הגרסה מביאה ממשק מעודכן, חיפוש נוח יותר וניווט אופליין בזמן נסיעה.</p>
+    <div class="release-feature">
+      <span class="release-feature-icon" aria-hidden="true">✦</span>
+      <div><strong>ממשק מחודש</strong><p>רענון של מסך המפה, החיפוש, כרטיסי המקומות, המקומות השמורים וההגדרות. נוספה גם התאמה טובה יותר למסכים רחבים.</p></div>
+    </div>
+    <div class="release-feature">
+      <span class="release-feature-icon" aria-hidden="true">⌕</span>
+      <div><strong>חיפוש וקטגוריות בעברית</strong><p>שמות הקטגוריות מוצגים בעברית, ותוצאות החיפוש מסומנות ישירות על המפה. אפשר לחפש לפי שם עסק, כתובת או מספר טלפון, ולקבל עדיפות לתוצאות קרובות כשיש מיקום זמין.</p></div>
+    </div>
+    <div class="release-feature">
+      <span class="release-feature-icon" aria-hidden="true">➤</span>
+      <div><strong>ניווט אופליין בזמן אמת</strong><p>הוראות פנייה בעברית, מעקב אחר המיקום בזמן נסיעה וחישוב מסלול מחדש לאחר סטייה מהדרך. הניווט מחושב במכשיר ודורש שחבילת נתוני הניווט תהיה מותקנת והרשאת מיקום.</p></div>
+    </div>
+    <div class="release-note">
+      <strong>מה עדיין לא כלול?</strong>
+      <p>חיפוש כתובת שממרכז את המפה גם בלי לבחור עסק, וכפתור „חפש באזור הזה”, אינם חלק מגרסה 0.6.0.</p>
+    </div>
+    <div class="release-modal-actions">
+      <a class="button button-primary" href="#download" data-close-whats-new>למעבר להורדת האפליקציה</a>
+      <a class="button button-secondary" href="https://mitmachim.top/post/1307006" target="_blank" rel="noopener">לקריאה בפורום</a>
+    </div>
+    <p class="release-footnote">חבילת הנתונים מתעדכנת בנפרד מהאפליקציה. הגרסה העדכנית של האפליקציה ופרטי ההורדה מופיעים ב־GitHub.</p>
+  </div>
+</div>
+
 <div class="modal-backdrop" id="apk-modal" role="dialog" aria-modal="true" aria-labelledby="apk-title" aria-describedby="apk-description">
   <div class="modal">
     <div class="modal-head"><div><h2 id="apk-title">בחירת גרסת התקנה</h2></div><button class="modal-close" id="apk-close" type="button" aria-label="סגירה">×</button></div>
@@ -443,6 +496,39 @@
   var menuButton = document.getElementById('menu-toggle');
   var nav = document.getElementById('main-nav');
   var lastFocus = null;
+  var whatsNewModal = document.getElementById('whats-new-modal');
+  var whatsNewClose = document.getElementById('whats-new-close');
+  var whatsNewLastFocus = null;
+
+  function openWhatsNew() {
+    whatsNewLastFocus = document.activeElement;
+    whatsNewModal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    whatsNewClose.focus();
+  }
+  function closeWhatsNew() {
+    whatsNewModal.classList.remove('open');
+    document.body.style.overflow = '';
+    if (whatsNewLastFocus && typeof whatsNewLastFocus.focus === 'function') whatsNewLastFocus.focus();
+  }
+  document.getElementById('whats-new-trigger').addEventListener('click', openWhatsNew);
+  document.querySelectorAll('[data-open-whats-new]').forEach(function (link) {
+    link.addEventListener('click', function (event) { event.preventDefault(); openWhatsNew(); });
+  });
+  document.querySelectorAll('[data-close-whats-new]').forEach(function (link) {
+    link.addEventListener('click', closeWhatsNew);
+  });
+  whatsNewClose.addEventListener('click', closeWhatsNew);
+  whatsNewModal.addEventListener('click', function (event) { if (event.target === whatsNewModal) closeWhatsNew(); });
+  whatsNewModal.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') { event.stopPropagation(); closeWhatsNew(); }
+    if (event.key === 'Tab') {
+      var focusable = whatsNewModal.querySelectorAll('a[href], button:not([disabled])');
+      var first = focusable[0], last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    }
+  });
 
   function openModal() {
     lastFocus = document.activeElement;
