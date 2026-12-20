@@ -7,13 +7,16 @@
   <title>PocketIL - מפות ואינדקס עסקים אופליין לישראל</title>
   <link rel="canonical" href="https://pocketil.pages.dev/">
   <meta name="google-site-verification" content="qYYiCrkktRNSfj18ALN5tNlPtyVuGjzdXhmQypXjH_Q">
-  <meta name="description" content="PocketIL היא אפליקציית אנדרואיד חינמית בקוד פתוח עם מפת ישראל אופליין, חיפוש עסקים וניווט נהיגה בעברית. אחרי התקנת חבילת הנתונים משתמשים בה גם בלי אינטרנט.">
+  <meta name="description" content="מפות אופליין לישראל, חיפוש עסקים וניווט נהיגה בעברית. PocketIL היא אפליקציית אנדרואיד חינמית בקוד פתוח. אחרי הורדת חבילת הנתונים אפשר להשתמש בה בלי אינטרנט.">
   <meta property="og:title" content="PocketIL - מפות ואינדקס עסקים אופליין לישראל">
-  <meta property="og:description" content="PocketIL היא אפליקציית אנדרואיד חינמית בקוד פתוח עם מפת ישראל אופליין, חיפוש עסקים וניווט נהיגה בעברית. אחרי התקנת חבילת הנתונים משתמשים בה גם בלי אינטרנט.">
+  <meta property="og:description" content="מפות אופליין לישראל, חיפוש עסקים וניווט נהיגה בעברית. PocketIL היא אפליקציית אנדרואיד חינמית בקוד פתוח. אחרי הורדת חבילת הנתונים אפשר להשתמש בה בלי אינטרנט.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="PocketIL">
   <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"WebSite","name":"PocketIL","url":"https://pocketil.pages.dev/"}
+  </script>
+  <script type="application/ld+json" id="pocketil-app-schema">
+    {"@context":"https://schema.org","@type":"SoftwareApplication","@id":"https://pocketil.pages.dev/#app","name":"PocketIL","url":"https://pocketil.pages.dev/","description":"מפת ישראל, חיפוש עסקים וניווט נהיגה בעברית שעובדים גם בלי אינטרנט אחרי התקנת חבילת הנתונים.","inLanguage":"he","operatingSystem":"Android 8.0+","applicationCategory":"TravelApplication","isAccessibleForFree":true,"offers":{"@type":"Offer","price":0,"priceCurrency":"ILS","url":"https://pocketil.pages.dev/#download"},"license":"GPL-3.0","downloadUrl":"https://github.com/jcool-j/PocketIL/releases/tag/app-latest"}
   </script>
   <meta property="og:url" content="https://pocketil.pages.dev/">
   <meta property="og:image" content="https://raw.githubusercontent.com/jcool-j/PocketIL/main/app/src/main/res/drawable-nodpi/ic_launcher_foreground.png">
@@ -369,6 +372,7 @@
         <article class="step"><h3>מורידים את חבילת הנתונים</h3><p>בפתיחה הראשונה בוחרים להוריד את חבילת הנתונים. אם כבר הורדתם את קובץ ה־ZIP מהאתר, בוחרים לייבא אותו בלי לחלץ ידנית. אחרי שההתקנה הושלמה, המפה, חיפוש העסקים והניווט זמינים גם בלי אינטרנט.</p></article>
       </div>
       <div class="hero-actions" style="justify-content:center;margin-top:24px"><a class="button button-secondary" href="/guides/offline-map-android/">למדריך התקנת מפת ישראל בלי אינטרנט</a></div>
+        <div class="hero-actions" style="justify-content:center;margin-top:12px"><a class="button button-secondary" href="/guides/offline-navigation-israel/">איך מנווטים בלי אינטרנט בישראל</a><a class="button button-secondary" href="/guides/offline-maps-israel/" hreflang="en" lang="en" dir="ltr">Offline maps for Israel (English)</a></div>
     </div>
   </section>
 
@@ -688,6 +692,12 @@
     if (app) {
       var version = /versionName=([0-9.]+)/.exec(app.body || '');
       parts.push('גרסת אפליקציה ' + (version ? version[1] : (app.name || app.tag_name)));
+      if (version) {
+        var appSchema = document.getElementById('pocketil-app-schema');
+        var appInfo = JSON.parse(appSchema.textContent);
+        appInfo.softwareVersion = version[1];
+        appSchema.textContent = JSON.stringify(appInfo);
+      }
     }
     if (data) {
       var zip = (data.assets || []).find(function (asset) { return /data_pack.*\.zip$/.test(asset.name); });
