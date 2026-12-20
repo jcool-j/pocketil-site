@@ -198,8 +198,8 @@
     .release-note strong { display: block; color: #705619; margin-bottom: 4px; }
     .release-modal-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
     .release-modal-actions .button { flex: 1 1 180px; }
-    .release-version-nav { display: flex; gap: 10px; margin: 8px 0 18px; }
-    .release-version-nav .button { flex: 1; min-width: 0; }
+    .release-version-nav { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 18px; }
+    .release-version-nav .button { flex: 1 1 68px; padding-inline: 8px; white-space: nowrap; }
     .release-version-nav [aria-current="true"] { background: #e8f3eb; color: var(--green); border-color: var(--green); }
     .download-actions { display: flex; flex-direction: column; gap: 10px; }
     .whats-new-download-trigger { background: #e8f3eb; color: var(--green); border-color: #d5e9db; box-shadow: none; }
@@ -241,9 +241,9 @@
       <a href="#install">איך מתקינים</a>
       <a href="#faq">שאלות נפוצות</a>
       <a href="#about">על הפרויקט</a>
-      <a href="#whats-new" class="whats-new-mobile" data-open-whats-new>מה חדש ב־0.7.0?</a>
+      <a href="#whats-new" class="whats-new-mobile" data-open-whats-new>מה חדש ב־0.7.3?</a>
     </nav>
-    <button class="nav-cta whats-new-trigger" id="whats-new-trigger" type="button">מה חדש ב־0.7.0?</button>
+    <button class="nav-cta whats-new-trigger" id="whats-new-trigger" type="button">מה חדש ב־0.7.3?</button>
     <a class="nav-cta" href="#download">הורדת האפליקציה</a>
     <button class="menu-toggle" id="menu-toggle" type="button" aria-label="פתיחת תפריט" aria-expanded="false" aria-controls="main-nav">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -463,10 +463,43 @@
       <button class="modal-close" id="whats-new-close" type="button" aria-label="סגירה">×</button>
     </div>
     <nav aria-label="מה חדש לפי גרסה" class="release-version-nav">
-      <a class="button button-secondary" href="#v0.7.0" data-release-tab="v0.7.0" aria-current="true">0.7.0</a>
+      <a class="button button-secondary" href="#v0.7.3" data-release-tab="v0.7.3" aria-current="true">0.7.3</a>
+      <a class="button button-secondary" href="#v0.7.2" data-release-tab="v0.7.2">0.7.2</a>
+      <a class="button button-secondary" href="#v0.7.1" data-release-tab="v0.7.1">0.7.1</a>
+      <a class="button button-secondary" href="#v0.7.0" data-release-tab="v0.7.0">0.7.0</a>
       <a class="button button-secondary" href="#v0.6.0" data-release-tab="v0.6.0">0.6.0</a>
     </nav>
-    <section id="release-v070" data-release-tag="v0.7.0" aria-labelledby="release-title-v070">
+    <section id="release-v073" data-release-tag="v0.7.3" aria-labelledby="release-title-v073">
+      <h3 id="release-title-v073">מה חדש ב־PocketIL 0.7.3?</h3>
+      <div class="release-feature">
+        <span class="release-feature-icon" aria-hidden="true">◎</span>
+        <div><strong>כפתור ״המיקום שלי״ חזר למפה</strong><p>תיקנו תקלה שהסתירה את הכפתור במסכים צרים ובתצוגה לרוחב. לחיצה עליו מחזירה את המפה למיקום שלכם.</p></div>
+      </div>
+    </section>
+    <section id="release-v072" data-release-tag="v0.7.2" aria-labelledby="release-title-v072" hidden>
+      <h3 id="release-title-v072">מה חדש ב־PocketIL 0.7.2?</h3>
+      <div class="release-feature">
+        <span class="release-feature-icon" aria-hidden="true">⌕</span>
+        <div><strong>חיפוש בלי לאבד את המקום ברשימה</strong><p>גררו את רשימת התוצאות למעלה או למטה כדי לראות יותר מהמפה או מהתוצאות. סגירת כרטיס עסק מחזירה אתכם לאותה שורה בתוצאות או בשמורים.</p></div>
+      </div>
+      <div class="release-feature">
+        <span class="release-feature-icon" aria-hidden="true">◎</span>
+        <div><strong>בחירת עסק בלי שינוי בזום</strong><p>הקשה על סמן שומרת על רמת הזום. המפה זזה רק אם כרטיס העסק מסתיר את הסמן.</p></div>
+      </div>
+      <div class="release-feature">
+        <span class="release-feature-icon" aria-hidden="true">✓</span>
+        <div><strong>שמירה בטוחה יותר</strong><p>שיפרנו את ההגנה על המקומות השמורים ואת השחזור אחרי עדכון שנקטע. אם אין מספיק מקום לחבילת הנתונים, תופיע הודעה מתאימה.</p></div>
+      </div>
+    </section>
+    <section id="release-v071" data-release-tag="v0.7.1" aria-labelledby="release-title-v071" hidden>
+      <h3 id="release-title-v071">מה חדש ב־PocketIL 0.7.1?</h3>
+      <div class="release-feature">
+        <span class="release-feature-icon" aria-hidden="true">↓</span>
+        <div><strong>עדכון ישירות מתוך האפליקציה</strong><p>אפשר להוריד עדכון דרך ההגדרות בלי לפתוח דפדפן. PocketIL בוחרת קובץ שמתאים למכשיר, בודקת את החתימה ופותחת את מתקין אנדרואיד לאישורכם.</p></div>
+      </div>
+      <p class="release-footnote">אם אין קובץ ייעודי למכשיר, תוכלו לבחור אם להוריד את הגרסה האוניברסלית.</p>
+    </section>
+    <section id="release-v070" data-release-tag="v0.7.0" aria-labelledby="release-title-v070" hidden>
       <h3 id="release-title-v070">מה חדש ב־PocketIL 0.7.0?</h3>
       <div class="release-feature">
         <span class="release-feature-icon" aria-hidden="true">⌕</span>
@@ -475,6 +508,10 @@
       <div class="release-feature">
         <span class="release-feature-icon" aria-hidden="true">◎</span>
         <div><strong>חפש באזור הזה</strong><p>אחרי הזזת המפה, הכפתור מחפש עסקים באזור שמוצג על המסך. החיפוש הרגיל עדיין נותן עדיפות לתוצאות קרובות כשיש מיקום זמין.</p></div>
+      </div>
+      <div class="release-feature">
+        <span class="release-feature-icon" aria-hidden="true">↔</span>
+        <div><strong>יותר מקום למפה</strong><p>התוצאות נשארות פתוחות כשמזיזים את המפה או משנים את הזום. בתצוגה לרוחב כרטיס העסק נפתח לצד המפה.</p></div>
       </div>
       <p class="release-footnote">שני החיפושים עובדים ללא אינטרנט כשהנתונים מותקנים.</p>
     </section>
