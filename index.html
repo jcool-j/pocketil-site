@@ -54,13 +54,15 @@
     .brand-mark { width: 42px; height: 42px; display: block; flex: 0 0 auto; }
     .brand-mark img { display: block; width: 100%; height: 100%; object-fit: contain; }
     .brand span:last-child { color: var(--green); }
-    .nav-links { display: flex; align-items: center; gap: 26px; margin-inline-start: auto; }
-    .nav-links a { color: #53635b; font-size: .94rem; font-weight: 600; transition: color .2s; }
+    .nav-links { display: flex; align-items: center; gap: 18px; margin-inline-start: auto; }
+    .nav-links a { color: #53635b; font-size: .9rem; font-weight: 600; transition: color .2s; }
+    .nav-links .nav-support { color: var(--green); font-weight: 700; }
     .nav-links a:hover { color: var(--green); }
     .nav-cta, .button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; border-radius: 14px; padding: 12px 20px; font-weight: 800; transition: transform .18s, box-shadow .18s, background .18s; cursor: pointer; border: 1px solid transparent; }
     .nav-cta.whats-new-trigger { background: #e8f3eb; color: var(--green); border-color: #d5e9db; box-shadow: none; white-space: nowrap; }
     .nav-cta.whats-new-trigger:hover { background: #dff0e4; transform: translateY(-1px); }
     .whats-new-mobile { display: none; }
+    @media (min-width: 700px) and (max-width: 1199px) { .nav-links .nav-support { display: none; } }
     .nav-cta, .button-primary { background: var(--green); color: #fff; box-shadow: 0 8px 20px rgba(23,107,74,.17); }
     .nav-cta:hover, .button-primary:hover { background: var(--green-dark); transform: translateY(-2px); box-shadow: 0 12px 24px rgba(23,107,74,.22); }
     .menu-toggle { display: none; margin-inline-start: auto; border: 1px solid var(--line); background: #fff; width: 44px; height: 44px; border-radius: 13px; color: var(--ink); cursor: pointer; }
@@ -253,6 +255,7 @@
       <a href="#install">איך מתקינים</a>
       <a href="#faq">שאלות נפוצות</a>
       <a href="#about">על הפרויקט</a>
+      <a class="nav-support" href="https://buymeacoffee.com/pocketil" target="_blank" rel="noopener">תמיכה בפיתוח</a>
       <a href="#whats-new" class="whats-new-mobile" data-open-whats-new>מה חדש ב־0.7.4?</a>
     </nav>
     <button class="nav-cta whats-new-trigger" id="whats-new-trigger" type="button">מה חדש ב־0.7.4?</button>
