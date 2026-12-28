@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://pocketil.pages.dev/</loc></url>
-  <url><loc>https://pocketil.pages.dev/guides/offline-map-android/</loc></url>
-  <url><loc>https://pocketil.pages.dev/guides/offline-navigation-israel/</loc></url>
-  <url><loc>https://pocketil.pages.dev/guides/offline-maps-israel/</loc></url>
+  <url><loc>https://pocketil.pages.dev/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://pocketil.pages.dev/guides/offline-map-android/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://pocketil.pages.dev/guides/offline-navigation-israel/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://pocketil.pages.dev/guides/offline-maps-israel/</loc><lastmod>2026-12-27</lastmod></url>
 </urlset>
